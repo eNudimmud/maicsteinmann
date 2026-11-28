@@ -26,5 +26,10 @@ Cinq échecs par fenêtre fixe de quinze minutes, par adresse e-mail et par adre
 ## Rôles PostgreSQL
 `POSTGRES_USER` initialise le volume. `MIGRATION_DB_USER` applique les migrations et crée les administrateurs. `APP_DB_USER` lit et écrit les données métier, met à jour seulement les colonnes TOTP du compte, insère dans le journal, et ne peut ni changer un mot de passe, ni modifier le journal, ni écrire `schema_migrations`.
 
+## Courriel et indexation
+Le worker consomme l’outbox. Le transporteur vient des variables `SMTP_*`. Mailpit reçoit le courrier de développement. Aucune adresse de production n’est codée : `PRACTITIONER_EMAIL` reste vide tant que le client ne la confirme. `SITE_INDEXABLE` différent de 1 laisse `noindex` sur les pages, y compris dans `robots.txt`. Le sitemap et les canoniques sont prêts pour le jour où ce drapeau passe à 1.
+
+La durée de conservation est `booking_settings.retention_days`. Vide, la purge ne supprime rien.
+
 ## Ce qui n'est pas décidé
 Durée et tarif des séances, politique d'annulation, hébergeur, SMTP réel, textes juridiques, licence, photos. Aucun de ces points n'est inventé ici.

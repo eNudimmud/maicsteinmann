@@ -19,7 +19,7 @@ Les tests d'authentification et le rejet de chevauchement ne s'exécutent que lo
 docker compose up --build
 ```
 
-Services : `db` (Postgres 17.7, non publié sur l'hôte), `migrate` (une passe, puis arrêt), `web`, `worker` (santé seulement, aucun courriel), `caddy` (http://127.0.0.1:8080), `mailpit` (http://127.0.0.1:8025 et SMTP 1025).
+Services : `db` (Postgres 17.7, non publié sur l'hôte), `migrate` (une passe, puis arrêt), `web`, `worker` (outbox vers Mailpit), `caddy` (http://127.0.0.1:8080), `mailpit` (http://127.0.0.1:8025 et SMTP 1025).
 
 La réservation locale est sur http://127.0.0.1:3000/reserver une fois les horaires saisis dans l'administration. Aucun horaire n'est prérempli.
 
@@ -29,7 +29,7 @@ Créer un administrateur avec le rôle de migration, le mot de passe lu sur l'en
 npm run create-admin -- admin@example.invalid
 ```
 
-La première connexion enrôle le TOTP. Aucun message réel n'est envoyé : Mailpit reste local et le worker n'a pas de transporteur SMTP.
+La première connexion enrôle le TOTP. Aucun message réel n'est envoyé : le worker parle à Mailpit sur le réseau Compose, pas à un SMTP public.
 
 ## CI
 

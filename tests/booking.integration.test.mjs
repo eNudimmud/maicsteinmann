@@ -92,7 +92,7 @@ test("booking engine", { skip }, async (t) => {
         assert.equal(replay.replay, true);
         assert.equal(replay.token, first.token);
         assert.equal(replay.appointment.contact_name, "Alex Exemple");
-        const outbox = await pool.query("SELECT kind, sent_at, payload FROM notification_outbox WHERE appointment_id = $1", [first.appointment.id]);
+        const outbox = await pool.query("SELECT kind, sent_at, payload FROM notification_outbox WHERE appointment_id = $1 AND kind = 'confirmation'", [first.appointment.id]);
         assert.equal(outbox.rows[0].kind, "confirmation");
         assert.equal(outbox.rows[0].sent_at, null);
         assert.equal(outbox.rows[0].payload.channel, "none");

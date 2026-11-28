@@ -1,11 +1,13 @@
 import Link from "next/link";
 import { Photo } from "../components/Photo";
 import { Reveal } from "../components/Reveal";
+import { pageMeta } from "../seo";
 
-export const metadata = {
+export const metadata = pageMeta({
   title: "La séance — Maïc Steinmann",
   description: "Séance de Shiatsu d’une heure, habillée, sur futon. 120 francs.",
-};
+  path: "/seance",
+});
 
 export default function SeancePage() {
   return (

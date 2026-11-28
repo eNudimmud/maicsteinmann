@@ -1,11 +1,13 @@
 import Link from "next/link";
 import { Photo } from "./components/Photo";
 import { Reveal } from "./components/Reveal";
+import { pageMeta } from "./seo";
 
-export const metadata = {
+export const metadata = pageMeta({
   title: "Maïc Steinmann — Shiatsu à La Sarraz",
   description: "Cabinet de Shiatsu de Maïc Steinmann à La Sarraz. Séance d’une heure, habillé, sur futon.",
-};
+  path: "/",
+});
 
 export default function HomePage() {
   return (

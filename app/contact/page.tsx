@@ -1,10 +1,12 @@
 import Link from "next/link";
 import { Photo } from "../components/Photo";
+import { pageMeta } from "../seo";
 
-export const metadata = {
+export const metadata = pageMeta({
   title: "Contact — Maïc Steinmann",
   description: "Cabinet de Maïc Steinmann, En Condémine 17, 1315 La Sarraz. Téléphone et e-mail.",
-};
+  path: "/contact",
+});
 
 export default function ContactPage() {
   return (

@@ -12,7 +12,9 @@ Les cases cochées de cette branche correspondent à des commandes réellement e
 ## Lots suivants
 - [ ] Reste du site public, après validation de la maquette.
 - [ ] Administration métier, agenda, CMS.
-- [ ] Outbox, worker pg-boss, SMTP via Mailpit, rappels, retries.
+- [x] Outbox — Nodemailer, SMTP configurable, Mailpit en développement, confirmation avec ICS, annulation, rappel 24 h, liste d’attente, notification au praticien, retry. Pas d’envoi réel.
+- [x] SEO — métadonnées, Open Graph, sitemap, robots, canonique, JSON-LD sans horaires inventés, redirections 301 du site Wix.
+- [x] Protection des données — pas de traceur, purge selon `retention_days` (vide par défaut), page de confidentialité alignée.
 - [ ] SEO, redirections Wix, LPD, sauvegardes et restauration testée.
 - [ ] Préproduction, recette, migration DNS uniquement après validation explicite.
 

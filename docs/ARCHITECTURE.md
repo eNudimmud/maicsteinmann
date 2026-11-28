@@ -3,7 +3,7 @@
 Monolithe Next.js, worker séparé encore réduit à un contrôle de santé, PostgreSQL, Caddy. Docker Compose est décrit pour un VPS du client. SMTP sera configurable ; Mailpit sert uniquement au développement. Pas de dossier médical.
 
 ## Modules présents
-Santé (`/api/health`), authentification administrateur, réservation (créneaux, prise, annulation, déplacement, liste d'attente, ICS), migrations SQL, worker squelette. Le site public, le CMS et l'envoi des notifications ne sont pas implémentés. L'outbox est remplie et n'est pas vidée.
+Santé (`/api/health`), authentification administrateur, réservation (créneaux, prise, annulation, déplacement, liste d'attente, ICS), site public, migrations SQL, worker d'outbox (Nodemailer). Le CMS n'est pas implémenté. Sans `SMTP_HOST`, aucun courriel ne part.
 
 ## Données
 Le schéma de réservation (services, ressources, horaires, rendez-vous avec exclusion GiST, jetons, outbox) est migré mais aucune écriture applicative ne l'utilise encore. L'authentification ajoute le secret TOTP, les codes de récupération, l'état de session et le journal d'audit.

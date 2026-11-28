@@ -8,6 +8,6 @@ Le téléphone et le nom sont obligatoires. L'e-mail est facultatif tant que le 
 
 La prestation préremplie est une séance de Shiatsu de 60 minutes à CHF 120, au cabinet (En Condémine 17, 1315 La Sarraz). Elle est marquée « durée et tarif à confirmer par le client » et se modifie dans `/admin/prestations`. Aucun horaire n'est prérempli : sans horaire, aucun créneau n'est proposé.
 
-Chaque création, annulation ou déplacement ajoute une ligne dans `notification_outbox`. Le worker ne la traite pas et n'envoie pas de courriel. Mailpit est présent dans le Compose pour un usage ultérieur.
+Chaque création, annulation ou déplacement ajoute une ligne dans `notification_outbox`. Le worker l’envoie avec Nodemailer vers `SMTP_HOST` (Mailpit en développement). Sans `SMTP_HOST`, il ne part rien. Les modèles sont en français, texte et HTML. La confirmation et le déplacement joignent un ICS. Le rappel est daté 24 h avant la séance, et il est ignoré si la séance a été annulée ou déplacée. Les échecs incrémentent `attempts`, reculent `run_at` (1, 2, 4, 8 minutes) et s’arrêtent au cinquième. `sent_at` empêche un second envoi.
 
 L'administration protégée permet de modifier les prestations, les horaires, les vacances, les pauses, les fermetures, le délai minimal et l'horizon, puis de voir et d'annuler les rendez-vous. Le délai et l'horizon livrés (0 minute, 90 jours) sont des valeurs techniques, pas une règle du cabinet.

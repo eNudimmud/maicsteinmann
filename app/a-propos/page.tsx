@@ -1,11 +1,13 @@
 import Link from "next/link";
 import { Photo } from "../components/Photo";
 import { Reveal } from "../components/Reveal";
+import { pageMeta } from "../seo";
 
-export const metadata = {
+export const metadata = pageMeta({
   title: "À propos — Maïc Steinmann",
   description: "Maïc Steinmann, thérapeute de Shiatsu à La Sarraz. Formation Iokaï dès 2019, cabinet ouvert en 2024.",
-};
+  path: "/a-propos",
+});
 
 const LINKS = [
   { href: "https://iokai.ch/", label: "École suisse de shiatsu Iokai" },

@@ -68,6 +68,12 @@ services:
       PGPASSWORD: ${APP_DB_PASSWORD:?required}
       PGDATABASE: ${POSTGRES_DB:?required}
       WORKER_PORT: "3001"
+      AUTH_SECRET: ${AUTH_SECRET:?required}
+      SITE_ORIGIN: ${SITE_ORIGIN:?required}
+      SMTP_HOST: mailpit
+      SMTP_PORT: "1025"
+      SMTP_FROM: ${SMTP_FROM:-cabinet@localhost}
+      PRACTITIONER_EMAIL: ${PRACTITIONER_EMAIL:-}
       NODE_ENV: production
     command: ["node", "scripts/worker.mjs"]
     depends_on:

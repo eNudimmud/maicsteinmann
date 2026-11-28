@@ -1,7 +1,10 @@
-export const metadata = {
+import { pageMeta } from "../seo";
+
+export const metadata = pageMeta({
   title: "Mentions légales — Maïc Steinmann",
   description: "Identité du cabinet de Shiatsu de Maïc Steinmann à La Sarraz.",
-};
+  path: "/mentions-legales",
+});
 
 export default function MentionsPage() {
   return (

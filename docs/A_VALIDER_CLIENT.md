@@ -43,3 +43,21 @@ La règle publiée est 24 heures ouvrables, sinon la séance est facturée. Le m
 ## Photos non utilisées
 
 Le logo jaune, les guillemets graphiques, et l’image de théière du blog (aspect de banque d’images) ne sont pas affichés. Détail dans `docs/PHOTOS.md`.
+
+## Conservation et courriel du praticien
+
+- `retention_days` est vide : aucun rendez-vous n’est effacé tant que le cabinet n’a pas fixé un nombre de jours dans l’administration, page Horaires.
+- `PRACTITIONER_EMAIL` est vide dans l’exemple d’environnement. L’adresse publique du site est maicsito@gmail.com ; elle n’est pas utilisée comme destinataire SMTP tant qu’elle n’est pas confirmée.
+- Les horaires d’ouverture ne sont pas publiés. Le JSON-LD ne contient donc pas d’horaires.
+- L’indexation reste coupée (`SITE_INDEXABLE` différent de 1) tant que le site n’est pas en production.
+
+## Redirections depuis le site actuel
+
+Relevé le 28 novembre 2026, Chrome headless, sitemap Wix et liens du menu.
+
+- `/reservation` vers `/reserver`
+- `/questions-fréquentes` vers `/questions`
+- `/blog-1` et `/blog-1/tags/…` vers `/blog`
+- le seul billet, `/post/le-shiatsu-à-la-sarraz-…` vers `/blog/le-shiatsu-a-la-sarraz`
+- `/profile/maicsito/profile` vers `/a-propos` (profil Wix, pas une page distincte)
+- `/remerciement` est dans le sitemap et a répondu 500 ce jour-là. La redirection va vers `/reserver`.

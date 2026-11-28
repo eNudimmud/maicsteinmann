@@ -1,10 +1,12 @@
 import Link from "next/link";
 import { Photo } from "../components/Photo";
+import { pageMeta } from "../seo";
 
-export const metadata = {
+export const metadata = pageMeta({
   title: "Journal — Maïc Steinmann",
   description: "Textes de Maïc Steinmann sur le Shiatsu à La Sarraz.",
-};
+  path: "/blog",
+});
 
 export default function BlogPage() {
   return (

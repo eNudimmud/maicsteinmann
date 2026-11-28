@@ -1,10 +1,12 @@
 import Link from "next/link";
 import { Photo } from "../components/Photo";
+import { pageMeta } from "../seo";
 
-export const metadata = {
+export const metadata = pageMeta({
   title: "Questions — Maïc Steinmann",
   description: "Paiement, horaire, annulation et accès au cabinet de Shiatsu de Maïc Steinmann à La Sarraz.",
-};
+  path: "/questions",
+});
 
 export default function QuestionsPage() {
   return (
