@@ -4,6 +4,12 @@ import { existsSync, readFileSync } from "node:fs";
 
 test("preview is not indexed", () => assert.match(readFileSync("app/layout.tsx", "utf8"), /index:false/));
 
+test("booking pages trace the shared stylesheet into the standalone image", () => {
+  const config = readFileSync("next.config.mjs", "utf8");
+  assert.match(config, /outputFileTracingIncludes/);
+  assert.match(config, /globals\.css/);
+});
+
 test("database is not exposed", () => assert.doesNotMatch(readFileSync("compose.yaml", "utf8"), /5432:5432/));
 
 test("readme describes the stack that is actually installed", () => {

@@ -111,28 +111,32 @@ Chrome headless, `next start` sur `127.0.0.1:3456` : choix de la séance, date d
 
 Docker est toujours absent (`command not found`). L'image n'a pas été construite et Caddy n'a pas servi `/api/health`.
 
-## Maquette
+## Maquette, reprise avec les photos du site actuel
 
-`node scripts/verify.mjs` après le design system : code 0, **36 tests, 0 échec**, lint sans avertissement, build Next.js 16.4.6.
+`node scripts/verify.mjs` après cette reprise : code 0, **37 tests, 0 échec**, lint sans avertissement, build Next.js 16.4.6. Le moteur de réservation n'est pas modifié.
 
-Lighthouse local (Lighthouse 12, Chrome headless, page d'accueil `http://127.0.0.1:3456/`) :
+Les photos ont été lues avec Chrome headless sur https://www.maicsteinmann.ch/ (l'accueil, `/reservation`, `/blog-1`, `/questions-fréquentes` et le billet du 13 janvier 2025). Un `curl` simple tombe sur la page Wix « Checking Your Request ». Les originaux `static.wixstatic.com/media/…` et les fichiers du dépôt sont listés dans `docs/PHOTOS.md`. Dix photographies du cabinet et des séances sont publiées, plus le logo conservé mais non affiché.
 
-| Critère | Score |
-| --- | --- |
-| Performance | 98 |
-| Accessibilité | 100 |
-| Bonnes pratiques | 96 |
-| SEO | 50 |
+Lighthouse 12.8.2, Chrome headless, serveur de production `node .next/standalone/server.js` sur `http://127.0.0.1:3456`, profil mobile :
 
-Le SEO est bas parce que la page est en `noindex` (préproduction) et n'a pas de meta description. Ce n'est pas un objectif de cette maquette.
+| Page | Performance | Accessibilité | Bonnes pratiques | SEO |
+| --- | --- | --- | --- | --- |
+| `/` | 96 | 100 | 100 | 63 |
+| `/seance` | 96 | 100 | 100 | 63 |
+| `/a-propos` | 97 | 100 | 100 | 63 |
+| `/reserver` | 100 | 100 | 100 | 50 |
 
-Captures, pleine page :
+Le SEO reste limité par `noindex`. `/reserver` n'a pas de meta description. Ce n'est pas l'objectif de cette reprise.
+
+Captures pleine page, après chargement des images :
 
 - `/opt/cursor/artifacts/maquette-home-1440.png`
 - `/opt/cursor/artifacts/maquette-home-390.png`
 - `/opt/cursor/artifacts/maquette-seance-1440.png`
 - `/opt/cursor/artifacts/maquette-seance-390.png`
+- `/opt/cursor/artifacts/maquette-propos-1440.png`
+- `/opt/cursor/artifacts/maquette-propos-390.png`
 - `/opt/cursor/artifacts/maquette-reserver-1440.png`
 - `/opt/cursor/artifacts/maquette-reserver-390.png`
 
-À 1440 px et à 390 px, `scrollWidth` égale la largeur de la fenêtre sur les trois pages.
+`scrollWidth` égale la largeur de la fenêtre (1440 et 390) sur ces pages. Une première lecture des captures a montré un hero de séance cadré sur la plante, une photo de réservation bloquée par la politique de sécurité (`img-src 'none'`), et des polices dont le chemin ne correspondait pas aux fichiers. Ces trois points ont été corrigés avant les captures finales.

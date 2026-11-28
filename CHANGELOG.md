@@ -23,5 +23,5 @@
 - Confirmation à l'écran et ligne d'outbox. Le worker n'envoie rien.
 
 ### Maquette
-- Tokens de la palette figée, Newsreader et Source Sans 3 auto-hébergées, grille et composants de base.
-- Accueil, page séance, et réservation restylée. Emplacements photo vides. Pas de pages géographiques.
+- Tokens de la palette figée, Newsreader (romain et italique) et Source Sans 3 auto-hébergées.
+- Accueil, séance, à propos, et réservation restylée. Photographies du site actuel, optimisées en WebP et AVIF. Les allégations de santé sont reformulées et marquées à valider. Pas de pages géographiques.
