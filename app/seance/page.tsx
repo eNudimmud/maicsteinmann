@@ -12,10 +12,19 @@ export default function SeancePage() {
     <main id="contenu">
       <section className="hero" aria-labelledby="seance-titre">
         <Photo
-          src="/media/seance-futon.webp"
-          alt="Maïc Steinmann auprès d’une personne allongée sur un futon, dans le cabinet."
+          className="hero-media hero-wide"
+          src="/media/seance-dos.webp"
+          alt="Pressions dans le dos, la personne est allongée et habillée."
           sizes="100vw"
-          position="center 68%"
+          position="center 45%"
+          priority
+        />
+        <Photo
+          className="hero-media hero-tall"
+          src="/media/seance-futon.webp"
+          alt="Séance sur futon, dans le cabinet."
+          sizes="100vw"
+          position="center 40%"
           priority
         />
         <div className="hero-scrim" aria-hidden="true" />
@@ -52,7 +61,7 @@ export default function SeancePage() {
       <section className="chapter" style={{ paddingTop: 0 }}>
         <div className="wrap split">
           <Photo
-            className="ratio-tall"
+            className="ratio-wide"
             src="/media/seance-nuque.webp"
             alt="Séance : une main sur la nuque, paravent et étagère du cabinet en arrière-plan."
             sizes="(min-width: 64rem) 42vw, 100vw"

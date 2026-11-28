@@ -24,4 +24,4 @@
 
 ### Maquette
 - Tokens de la palette figée, Newsreader (romain et italique) et Source Sans 3 auto-hébergées.
-- Accueil, séance, à propos, et réservation. Photographies du site actuel en WebP et AVIF. Textes à la voix du cabinet. Les points à confirmer sont dans `docs/A_VALIDER_CLIENT.md`, pas à l’écran. Pas de pages géographiques.
+- Accueil, séance, à propos, questions, contact, mentions, confidentialité, journal, et réservation. Photographies du site actuel. Les points à confirmer sont dans `docs/A_VALIDER_CLIENT.md`. Pas de pages géographiques.

@@ -12,11 +12,19 @@ export default function HomePage() {
     <main id="contenu">
       <section className="hero" aria-labelledby="accueil-titre">
         <Photo
-          className="hero-media"
+          className="hero-media hero-wide"
           src="/media/seance-epaules.webp"
           alt="Maïc Steinmann, mains posées sur les épaules d’une personne habillée, dans le cabinet."
           sizes="100vw"
           position="62% 42%"
+          priority
+        />
+        <Photo
+          className="hero-media hero-tall"
+          src="/media/seance-futon.webp"
+          alt="Séance sur futon, dans le cabinet."
+          sizes="100vw"
+          position="center 42%"
           priority
         />
         <div className="hero-scrim" aria-hidden="true" />
@@ -204,6 +212,9 @@ export default function HomePage() {
                 </div>
               </details>
             </div>
+            <p style={{ marginTop: "1.5rem" }}>
+              <Link href="/questions">Toutes les questions</Link>
+            </p>
           </div>
         </div>
       </section>

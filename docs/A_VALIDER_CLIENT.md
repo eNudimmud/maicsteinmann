@@ -30,6 +30,16 @@ Le site public décrit le geste (pressions, mobilisations, étirements, habillé
 
 La règle publiée est 24 heures ouvrables, sinon la séance est facturée. Le moteur de réservation n’applique pas encore ce délai : `min_lead_minutes` reste un réglage technique, à 0 par défaut.
 
+## Textes du site actuel non publiés ici
+
+- Billet du 13 janvier 2025 : le titre complet parle de « santé » ; le corps promet des effets (douleurs, stress, immunité, grossesse, seniors, enfants, dépression). Seule la partie descriptive est sur le journal : pression des doigts, cabinet à La Sarraz, écoute, futon, une heure, école Iokaï, Masunaga, RME.
+- Le même billet indique une séance de 60 à 75 minutes et « plus de 1 000 heures » de formation. Le cabinet publie une heure. Ces deux chiffres ne sont pas repris.
+- Le billet cite Morges, Lausanne, Yverdon et Cossonay. Pas de pages pour ces lieux.
+- La foire aux questions annonce en moyenne trois séances pour une nette amélioration. La page Questions dit seulement que le nombre varie.
+- La foire aux questions cite aussi WhatsApp pour annuler. Le site public indique téléphone, SMS ou e-mail.
+- Mentions légales : forme juridique, numéro IDE, hébergeur et responsable de publication ne figurent pas sur le site actuel.
+- Confidentialité : durées de conservation et bases légales ne sont pas rédigées. La page décrit seulement ce que le formulaire demande vraiment.
+
 ## Photos non utilisées
 
 Le logo jaune, les guillemets graphiques, et l’image de théière du blog (aspect de banque d’images) ne sont pas affichés. Détail dans `docs/PHOTOS.md`.

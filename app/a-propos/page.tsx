@@ -59,7 +59,7 @@ export default function AboutPage() {
             <figcaption>Itsuo Tsuda</figcaption>
           </figure>
           <Photo
-            className="ratio-tall"
+            className="ratio-portrait cap-textile"
             src="/media/textile-cabinet.webp"
             alt="Textile à dessins géométriques accroché dans le cabinet."
             sizes="(min-width: 64rem) 36vw, 100vw"

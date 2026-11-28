@@ -6,7 +6,10 @@ import { useEffect, useState } from "react";
 
 const NAV = [
   { href: "/seance", label: "La séance" },
+  { href: "/questions", label: "Questions" },
+  { href: "/blog", label: "Journal" },
   { href: "/a-propos", label: "À propos" },
+  { href: "/contact", label: "Contact" },
 ];
 
 export function SiteHeader() {
@@ -84,9 +87,6 @@ export function SiteHeader() {
                   {item.label}
                 </Link>
               ))}
-              <a href="#contact" onClick={() => setOpen(false)}>
-                Contact
-              </a>
               <Link className="btn" href="/reserver" onClick={() => setOpen(false)}>
                 Prendre rendez-vous
               </Link>
@@ -134,10 +134,19 @@ export function SiteFooter() {
             <Link href="/seance">La séance</Link>
           </p>
           <p>
-            <Link href="/a-propos">À propos</Link>
+            <Link href="/questions">Questions</Link>
           </p>
           <p>
-            <Link href="/reserver">Prendre rendez-vous</Link>
+            <Link href="/blog">Journal</Link>
+          </p>
+          <p>
+            <Link href="/contact">Contact</Link>
+          </p>
+          <p>
+            <Link href="/mentions-legales">Mentions légales</Link>
+          </p>
+          <p>
+            <Link href="/confidentialite">Confidentialité</Link>
           </p>
           <p className="fine">Annulation ou déplacement : au moins 24 h à l’avance.</p>
         </div>
