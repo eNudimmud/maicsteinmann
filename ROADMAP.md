@@ -15,6 +15,9 @@ Les cases cochées de cette branche correspondent à des commandes réellement e
 - [x] Outbox — Nodemailer, SMTP configurable, Mailpit en développement, confirmation avec ICS, annulation, rappel 24 h, liste d’attente, notification au praticien, retry. Pas d’envoi réel.
 - [x] SEO — métadonnées, Open Graph, sitemap, robots, canonique, JSON-LD sans horaires inventés, redirections 301 du site Wix.
 - [x] Protection des données — pas de traceur, purge selon `retention_days` (vide par défaut), page de confidentialité alignée.
+- [x] Contenu — pages, FAQ, journal et réglages du cabinet en SQL, édition admin, audit, CSRF, repli sur les textes actuels.
+- [x] Sauvegardes — `pg_dump` chiffré, rotation 7 jours / 4 semaines / 6 mois, restauration essayée dans une base vide.
+- [x] Préprod — `docs/DEPLOIEMENT.md` décrit Compose, Caddy, HTTPS, sauvegardes, bascule DNS et retour arrière. Rien n’a été exécuté.
 - [ ] SEO, redirections Wix, LPD, sauvegardes et restauration testée.
 - [ ] Préproduction, recette, migration DNS uniquement après validation explicite.
 

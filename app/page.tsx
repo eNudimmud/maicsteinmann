@@ -2,6 +2,9 @@ import Link from "next/link";
 import { Photo } from "./components/Photo";
 import { Reveal } from "./components/Reveal";
 import { pageMeta } from "./seo";
+import { FaqList } from "./components/FaqList";
+import { getPool } from "../lib/db.mjs";
+import { loadSite } from "../lib/content.mjs";
 
 export const metadata = pageMeta({
   title: "Maïc Steinmann — Shiatsu à La Sarraz",
@@ -9,7 +12,12 @@ export const metadata = pageMeta({
   path: "/",
 });
 
-export default function HomePage() {
+export const dynamic = "force-dynamic";
+
+export default async function HomePage() {
+  const site = await loadSite(getPool());
+  const home = site.pages.home;
+  const faq = site.faq.filter((item: { published: boolean }) => item.published).slice(0, 5);
   return (
     <main id="contenu">
       <section className="hero" aria-labelledby="accueil-titre">
@@ -31,9 +39,9 @@ export default function HomePage() {
         />
         <div className="hero-scrim" aria-hidden="true" />
         <div className="hero-copy">
-          <p className="eyebrow">Shiatsu · La Sarraz</p>
-          <h1 id="accueil-titre">Retrouver l’équilibre.</h1>
-          <p>Je vous reçois une heure, habillé, sur un futon.</p>
+          <p className="eyebrow">{home.eyebrow}</p>
+          <h1 id="accueil-titre">{home.title}</h1>
+          <p>{home.lede}</p>
           <p>
             <Link className="btn-light" href="/reserver">
               Prendre rendez-vous
@@ -170,50 +178,7 @@ export default function HomePage() {
             <h2 id="faq-titre" className="display">
               Questions
             </h2>
-            <div className="faq">
-              <details>
-                <summary>Comment se règle la séance ?</summary>
-                <div className="faq-panel">
-                  <div>
-                    <p>Sur place, en espèces ou par Twint. Je ne fais pas d’échéancier ni de bulletin QR.</p>
-                  </div>
-                </div>
-              </details>
-              <details>
-                <summary>Que se passe-t-il en cas de retard ou d’oubli ?</summary>
-                <div className="faq-panel">
-                  <div>
-                    <p>Un retard raccourcit la séance : le temps n’est pas reporté, et le tarif reste le même. Un rendez-vous oublié est facturé.</p>
-                  </div>
-                </div>
-              </details>
-              <details>
-                <summary>Comment annuler ou déplacer ?</summary>
-                <div className="faq-panel">
-                  <div>
-                    <p>Au moins 24 heures ouvrables à l’avance, par téléphone, SMS ou e-mail. En deçà, la séance est facturée.</p>
-                  </div>
-                </div>
-              </details>
-              <details>
-                <summary>Les assurances complémentaires remboursent-elles ?</summary>
-                <div className="faq-panel">
-                  <div>
-                    <p>
-                      Je suis agréé RME et je peux vous remettre un justificatif. La prise en charge dépend de votre contrat : vérifiez-le avant la séance. Si l’assurance ne rembourse pas, le règlement reste dû.
-                    </p>
-                  </div>
-                </div>
-              </details>
-              <details>
-                <summary>Combien de séances ?</summary>
-                <div className="faq-panel">
-                  <div>
-                    <p>Cela dépend de vous. Nous en parlons ensemble, sans nombre imposé.</p>
-                  </div>
-                </div>
-              </details>
-            </div>
+            <FaqList items={faq} />
             <p style={{ marginTop: "1.5rem" }}>
               <Link href="/questions">Toutes les questions</Link>
             </p>

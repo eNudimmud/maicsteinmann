@@ -1,5 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
+import { renderIcs } from "../lib/booking.mjs";
 import { formatZurich, isoWeekday, zurichLocalToUtc } from "../lib/zurich-time.mjs";
 
 test("Europe/Zurich offsets change on the 2026 spring and autumn transitions", () => {
@@ -18,6 +19,18 @@ test("Europe/Zurich offsets change on the 2026 spring and autumn transitions", (
   assert.equal(isoWeekday(2026, 3, 29), 7);
   assert.equal(isoWeekday(2026, 3, 22), 7);
   assert.equal(formatZurich(summer.utc).time, "09:00");
+  assert.equal(formatZurich(new Date("2026-12-03T08:00:00Z")).spoken, "jeudi 3 décembre 2026 à 9 h 00");
+});
+
+test("the calendar file keeps the UTC instant and writes the Zurich date", () => {
+  const ics = renderIcs({
+    id: "00000000-0000-4000-8000-000000000099",
+    starts_at: "2026-12-03T08:00:00Z",
+    ends_at: "2026-12-03T09:00:00Z",
+    service_name: "Séance de Shiatsu",
+  }, "En Condémine 17, 1315 La Sarraz");
+  assert.match(ics, /DTSTART:20261203T080000Z/);
+  assert.match(ics, /DESCRIPTION:jeudi 3 décembre 2026 à 9 h 00/);
 });
 
 test("the missing hour in March and the repeated hour in October are not bookable instants", () => {

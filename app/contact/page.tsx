@@ -1,6 +1,8 @@
 import Link from "next/link";
 import { Photo } from "../components/Photo";
 import { pageMeta } from "../seo";
+import { getPool } from "../../lib/db.mjs";
+import { loadSite } from "../../lib/content.mjs";
 
 export const metadata = pageMeta({
   title: "Contact — Maïc Steinmann",
@@ -8,7 +10,12 @@ export const metadata = pageMeta({
   path: "/contact",
 });
 
-export default function ContactPage() {
+export const dynamic = "force-dynamic";
+
+export default async function ContactPage() {
+  const cabinet = (await loadSite(getPool())).cabinet;
+  const digits = cabinet.phone.replace(/\D/g, "");
+  const tel = digits.startsWith("41") ? `+${digits}` : digits.startsWith("0") ? `+41${digits.slice(1)}` : `+${digits}`;
   return (
     <main id="contenu">
       <section className="chapter" aria-labelledby="contact-titre">
@@ -20,15 +27,15 @@ export default function ContactPage() {
             <h1 id="contact-titre" className="display">
               Me joindre
             </h1>
-            <p>En Condémine 17, 1315 La Sarraz.</p>
+            <p>{cabinet.address}.</p>
             <p>Porte en bois, au fond à gauche, dans la cour. Parking gratuit devant les bâtiments.</p>
             <p>
-              <a href="tel:+41788538678">078 853 86 78</a>
+              <a href={`tel:${tel}`}>{cabinet.phone}</a>
             </p>
             <p>
               <a href="mailto:maicsito@gmail.com">maicsito@gmail.com</a>
             </p>
-            <p>Pour annuler ou déplacer, prévenez-moi au moins 24 heures ouvrables à l’avance.</p>
+            <p>{cabinet.cancellation}</p>
             <p>
               <Link className="btn" href="/reserver">
                 Prendre rendez-vous

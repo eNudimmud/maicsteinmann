@@ -112,7 +112,15 @@ export function SiteHeader() {
   );
 }
 
-export function SiteFooter() {
+export function SiteFooter({
+  address = "En Condémine 17, 1315 La Sarraz",
+  phone = "078 853 86 78",
+}: {
+  address?: string;
+  phone?: string;
+}) {
+  const digits = phone.replace(/\D/g, "");
+  const tel = digits.startsWith("41") ? `+${digits}` : digits.startsWith("0") ? `+41${digits.slice(1)}` : `+${digits}`;
   return (
     <footer className="site-footer" id="contact">
       <div className="wrap footer-grid">
@@ -121,9 +129,9 @@ export function SiteFooter() {
           <p>Shiatsu · La Sarraz</p>
         </div>
         <div>
-          <p>En Condémine 17, 1315 La Sarraz</p>
+          <p>{address}</p>
           <p>
-            <a href="tel:+41788538678">078 853 86 78</a>
+            <a href={`tel:${tel}`}>{phone}</a>
           </p>
           <p>
             <a href="mailto:maicsito@gmail.com">maicsito@gmail.com</a>

@@ -50,6 +50,8 @@ Le logo jaune, les guillemets graphiques, et l’image de théière du blog (asp
 - `PRACTITIONER_EMAIL` est vide dans l’exemple d’environnement. L’adresse publique du site est maicsito@gmail.com ; elle n’est pas utilisée comme destinataire SMTP tant qu’elle n’est pas confirmée.
 - Les horaires d’ouverture ne sont pas publiés. Le JSON-LD ne contient donc pas d’horaires.
 - L’indexation reste coupée (`SITE_INDEXABLE` différent de 1) tant que le site n’est pas en production.
+- Le délai d’annulation affiché est un texte éditable. Le moteur de créneaux continue d’utiliser `min_lead_minutes`, qui n’est pas encore la même règle.
+- Le tarif et la durée édités dans Contenu mettent à jour la prestation préremplie. Le chapô de la page La séance reste un texte, à ajuster à part s’il cite encore 60 minutes ou 120 francs.
 
 ## Redirections depuis le site actuel
 

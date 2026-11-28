@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import "./globals.css";
 import { SiteFooter, SiteHeader } from "./components/SiteChrome";
 import { businessJsonLd } from "../lib/public-site.mjs";
+import { getPool } from "../lib/db.mjs";
+import { loadSite } from "../lib/content.mjs";
 
 const origin = process.env.SITE_ORIGIN || "http://127.0.0.1:8080";
 const indexable = process.env.SITE_INDEXABLE === "1";
@@ -19,7 +21,10 @@ export const metadata: Metadata = {
   },
 };
 
-export default function Layout({ children }: Readonly<{ children: React.ReactNode }>) {
+export const dynamic = "force-dynamic";
+
+export default async function Layout({ children }: Readonly<{ children: React.ReactNode }>) {
+  const site = await loadSite(getPool());
   const jsonLd = JSON.stringify(businessJsonLd(origin)).replace(/</g, "\\u003c");
   return (
     <html lang="fr-CH">
@@ -28,7 +33,7 @@ export default function Layout({ children }: Readonly<{ children: React.ReactNod
         <a className="skip" href="#contenu">Aller au contenu</a>
         <SiteHeader />
         {children}
-        <SiteFooter />
+        <SiteFooter address={site.cabinet.address} phone={site.cabinet.phone} />
       </body>
     </html>
   );

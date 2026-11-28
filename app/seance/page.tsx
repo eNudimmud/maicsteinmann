@@ -2,6 +2,9 @@ import Link from "next/link";
 import { Photo } from "../components/Photo";
 import { Reveal } from "../components/Reveal";
 import { pageMeta } from "../seo";
+import { renderMarkdown } from "../markdown";
+import { getPool } from "../../lib/db.mjs";
+import { loadSite } from "../../lib/content.mjs";
 
 export const metadata = pageMeta({
   title: "La séance — Maïc Steinmann",
@@ -9,7 +12,10 @@ export const metadata = pageMeta({
   path: "/seance",
 });
 
-export default function SeancePage() {
+export const dynamic = "force-dynamic";
+
+export default async function SeancePage() {
+  const seance = (await loadSite(getPool())).pages.seance;
   return (
     <main id="contenu">
       <section className="hero hero-seance" aria-labelledby="seance-titre">
@@ -31,13 +37,16 @@ export default function SeancePage() {
         />
         <div className="hero-scrim" aria-hidden="true" />
         <div className="hero-copy">
-          <p className="eyebrow">La séance</p>
+          <p className="eyebrow">{seance.eyebrow}</p>
           <h1 id="seance-titre">
-            Une heure,
-            <br />
-            habillé, au sol.
+            {seance.title.split("\n").map((line: string, index: number) => (
+              <span key={line}>
+                {index > 0 ? <br /> : null}
+                {line}
+              </span>
+            ))}
           </h1>
-          <p>60 minutes. 120 francs. Un t-shirt et un pantalon souple suffisent.</p>
+          <p>{seance.lede}</p>
           <p>
             <Link className="btn-light" href="/reserver">
               Prendre rendez-vous
@@ -56,10 +65,7 @@ export default function SeancePage() {
           </figure>
           <Reveal>
             <h2 className="display">Le Shiatsu</h2>
-            <p>
-              Pratique manuelle venue du Japon. Shiatsu signifie pression des doigts. La séance tient en trois temps : l’écoute, le soin, puis un moment au calme.
-            </p>
-            <p>Je travaille habillé, sur un futon, par pressions, mobilisations et étirements.</p>
+            <div dangerouslySetInnerHTML={{ __html: renderMarkdown(seance.body) }} />
           </Reveal>
         </div>
       </section>

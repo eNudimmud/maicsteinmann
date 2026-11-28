@@ -23,6 +23,8 @@
 - Confirmation à l'écran et ligne d'outbox. Le worker envoie ensuite via SMTP (Mailpit en développement), sans courriel réel.
 - SEO technique : Open Graph, sitemap, robots, canonique, JSON-LD, redirections 301 du site Wix.
 - Purge des rendez-vous passés lorsque `retention_days` est fixé.
+- Dates des courriels, de l’agenda et des pages de gestion en toutes lettres, heure de Zurich.
+- Admin de contenu (pages, FAQ, journal, réglages) et sauvegarde chiffrée avec restauration essayée.
 
 ### Maquette
 - Tokens de la palette figée, Newsreader (romain et italique) et Source Sans 3 auto-hébergées.

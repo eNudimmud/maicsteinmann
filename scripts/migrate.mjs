@@ -9,7 +9,7 @@ export async function grantAppPrivileges(client, role) {
   if (!IDENTIFIER.test(role)) throw new Error("Invalid application role");
   const statements = [
     `GRANT USAGE ON SCHEMA public TO ${role}`,
-    `GRANT SELECT, INSERT, UPDATE, DELETE ON TABLE services, resources, weekly_hours, schedule_exceptions, appointments, appointment_tokens, notification_outbox, waitlist_entries TO ${role}`,
+    `GRANT SELECT, INSERT, UPDATE, DELETE ON TABLE services, resources, weekly_hours, schedule_exceptions, appointments, appointment_tokens, notification_outbox, waitlist_entries, content_pages, faq_entries, journal_posts TO ${role}`,
     `GRANT SELECT, UPDATE ON TABLE booking_settings TO ${role}`,
     `GRANT SELECT, INSERT, UPDATE, DELETE ON TABLE admin_sessions, admin_login_limits TO ${role}`,
     `GRANT SELECT, INSERT, UPDATE ON TABLE admin_recovery_codes TO ${role}`,

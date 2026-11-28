@@ -23,7 +23,7 @@ test("confirmation mail is sober French and carries an ICS", () => {
   const message = renderMail("confirmation", {
     to: "a@example.invalid",
     name: "Alex Exemple",
-    when: "03.12.2026 09:00",
+    when: "jeudi 3 décembre 2026 à 9 h 00",
     serviceName: "Séance de Shiatsu",
     price: "CHF 120.00",
     location: "En Condémine 17, 1315 La Sarraz",
@@ -31,7 +31,7 @@ test("confirmation mail is sober French and carries an ICS", () => {
     ics: "BEGIN:VCALENDAR\r\nEND:VCALENDAR\r\n",
   });
   assert.match(message.subject, /réservée/i);
-  assert.match(message.text, /03\.12\.2026 09:00/);
+  assert.match(message.text, /jeudi 3 décembre 2026 à 9 h 00/);
   assert.match(message.text, /En Condémine 17/);
   assert.match(message.html, /#f5f1e8/);
   assert.equal(message.attachments[0].filename, "rendez-vous.ics");

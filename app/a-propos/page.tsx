@@ -2,6 +2,9 @@ import Link from "next/link";
 import { Photo } from "../components/Photo";
 import { Reveal } from "../components/Reveal";
 import { pageMeta } from "../seo";
+import { renderMarkdown } from "../markdown";
+import { getPool } from "../../lib/db.mjs";
+import { loadSite } from "../../lib/content.mjs";
 
 export const metadata = pageMeta({
   title: "À propos — Maïc Steinmann",
@@ -17,7 +20,10 @@ const LINKS = [
   { href: "https://www.lesamare-shiatsu.ch/", label: "Le SAMARE Shiatsu" },
 ];
 
-export default function AboutPage() {
+export const dynamic = "force-dynamic";
+
+export default async function AboutPage() {
+  const about = (await loadSite(getPool())).pages["a-propos"];
   return (
     <main id="contenu">
       <section className="chapter" aria-labelledby="propos-titre">
@@ -33,22 +39,19 @@ export default function AboutPage() {
           />
           <Reveal>
             <p className="eyebrow" style={{ color: "var(--foret)" }}>
-              À propos
+              {about.eyebrow}
             </p>
             <h1 id="propos-titre" className="display">
-              Mon parcours
+              {about.title}
             </h1>
-            <p>Maïc Steinmann. Cabinet à La Sarraz.</p>
-            <p>Thérapeute diplômé Iokai Shiatsu Suisse. Agréé RME.</p>
+            <div dangerouslySetInnerHTML={{ __html: renderMarkdown(about.lede) }} />
           </Reveal>
         </div>
       </section>
 
       <section className="chapter ink">
         <div className="wrap measure">
-          <p>En 2019, j’ai commencé une formation à l’école Iokaï, dans l’enseignement de Kasunori Sasaki, au sein d’une lignée de l’enseignement japonais.</p>
-          <p>Quatre ans et demi, surtout au contact des personnes. C’est là que le toucher est devenu précis.</p>
-          <p>En 2024, j’ai ouvert le cabinet à La Sarraz, pour recevoir une personne à la fois, dans le temps d’une séance.</p>
+          <div dangerouslySetInnerHTML={{ __html: renderMarkdown(about.body) }} />
         </div>
       </section>
 
