@@ -1,20 +1,23 @@
 # Roadmap
-- [x] Initialiser documentation et règles.
-- [ ] Lot 01: scaffold Next.js, lockfile, Docker, PostgreSQL, migrations, CI, auth.
-- [ ] Lot 02: inventaire URL/contenus, design mobile-first, pages publiques, accessibilité.
-- [ ] Lot 03: prestations, horaires, exceptions, agenda, réservation, annulation, déplacement, tests de concurrence et DST.
-- [ ] Lot 04: administration, CMS, médias, contacts minimisés.
-- [ ] Lot 05: outbox transactionnelle, worker, SMTP, rappels, retries et déduplication.
-- [ ] Lot 06: SEO local, sitemap, redirections, audit sécurité, LPD, sauvegardes et restauration.
-- [ ] Lot 07: préproduction, recette client, migration DNS, transfert des comptes.
-## Gates
-Aucun déploiement production avant validation client, tests E2E, restauration vérifiée et revue de sécurité. Tarifs/durées à confirmer.
 
-## Lot 01 — suivi détaillé
-- [x] Scaffold applicatif, Docker, Caddy, schéma SQL initial.
-- [x] Runner de migrations et CI configurés.
-- [x] Primitives auth locale, création admin, stockage sessions, tests écrits.
-- [ ] Vérifier installation, lockfile, compilation et résultats CI.
-- [ ] Login/logout, cookies, CSRF, rate limiting effectif, MFA, tests auth.
-- [ ] Rôles PostgreSQL minimaux et validation du déploiement.
-Les cases cochées signifient code enregistré, pas tests réussis. Aucun déploiement effectué. Auth.js remplacé provisoirement par primitives locales; décision à revoir avant exposition publique.
+Les cases cochées de cette branche correspondent à des commandes réellement exécutées. Le détail et la sortie sont dans `docs/TEST_REPORT.md`.
+
+## Branche `build/v1-complete`
+- [x] Lot A — lockfile, `npm ci`, Next.js 16.4.6, sharp 0.35.6, `npm audit` sans alerte critique ni haute, script `npm run verify` (lint, types, migrations, tests PostgreSQL, build).
+- [ ] Lot B — Compose écrit : web, worker squelette, PostgreSQL 17.7, Caddy, Mailpit, healthchecks, rôles de migration et d'application, `.env.example`. L'image et la réponse de `/api/health` via Caddy ne sont pas prouvées : Docker n'est pas installé dans l'environnement d'exécution.
+- [x] Lot C — connexion administrateur, cookies HttpOnly / SameSite=Strict / Secure selon `COOKIE_SECURE`, CSRF, rate limit sur `admin_login_limits`, TOTP, codes de récupération, déconnexion, révocation, journal d'audit, page de connexion et page `/admin` vide. Tests d'intégration sur PostgreSQL 17.
+- [ ] Lot réservation — prochain. Ne pas le commencer dans cette branche.
+
+## Lots suivants
+- [ ] Prestations, horaires, exceptions, calcul serveur Europe/Zurich, création, annulation, déplacement, idempotence, jetons hachés, liste d'attente, export ICS. Preuve attendue : concurrence et changements d'heure.
+- [ ] Site public, design system, pages, accessibilité.
+- [ ] Administration métier, agenda, CMS.
+- [ ] Outbox, worker pg-boss, SMTP via Mailpit, rappels, retries.
+- [ ] SEO, redirections Wix, LPD, sauvegardes et restauration testée.
+- [ ] Préproduction, recette, migration DNS uniquement après validation explicite.
+
+## Gates
+Aucun déploiement, aucun DNS, aucun e-mail réel. Tarifs, durées et allégations restent non inventés. Licence non choisie.
+
+## Limite connue
+Les GitHub Actions échouent avant de démarrer à cause de la facturation du compte. Le workflow est aligné sur `scripts/verify.mjs`, mais aucune exécution distante n'a réussi.

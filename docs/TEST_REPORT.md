@@ -1,0 +1,80 @@
+# Rapport d'essais — lots A, B et C
+
+Date : 28 novembre 2026. Branche `build/v1-complete`. Aucun déploiement, aucun DNS, aucun e-mail réel.
+
+## `npm ci` puis `npm audit`
+
+`npm ci --no-audit --no-fund` se termine avec le code 0 (`added 362 packages`). npm affiche des avertissements de peer dependency : `eslint-plugin-import`, `eslint-plugin-jsx-a11y` et `eslint-plugin-react`, tirés par `eslint-config-next@16.4.6`, ne déclarent pas encore ESLint 10. Le lint s'exécute quand même et sort 0.
+
+`npm audit` :
+
+```
+found 0 vulnerabilities
+```
+
+Next.js 15.5.29 laissait une faille haute via PostCSS `<=8.5.22`. Le correctif publié est Next.js 16.4.6 (PostCSS 8.5.23) avec sharp 0.35.6. Il ne reste ni critique, ni haute, ni modérée, ni basse.
+
+## `node scripts/verify.mjs`
+
+PostgreSQL 17 embarqué sur `127.0.0.1:54329`, puis lint, types, deux passages de migration, tests, build. Code de sortie 0.
+
+```
+Applied 001_booking.sql
+Applied 002_auth.sql
+Applied 003_admin_security.sql
+Migrations unchanged
+```
+
+Lint : aucune erreur, aucun avertissement. `tsc --noEmit` : OK.
+
+Tests :
+
+```
+# tests 27
+# pass 27
+# fail 0
+# skipped 0
+```
+
+Les 8 sous-tests d'authentification sur PostgreSQL couvrent : rejet cross-site, message identique pour un compte inconnu et un mauvais mot de passe (le mot de passe n'est pas dans le journal), blocage au sixième essai puis déblocage après expiration de la fenêtre, compte désactivé, enrôlement TOTP, codes de récupération, page `/admin` vide, déconnexion, code de récupération à usage unique avec révocation des autres sessions, session expirée, échappement de l'e-mail. Le test de privilèges refuse au rôle applicatif `DROP`, l'écriture de `schema_migrations`, la modification de `password_hash`, la suppression du journal et l'insertion d'un compte. Le chevauchement de rendez-vous est rejeté (`23P01`). Les vecteurs TOTP du RFC 6238 passent.
+
+Build :
+
+```
+▲ Next.js 16.4.6 (Turbopack)
+✓ Compiled successfully
+Route (app)
+┌ ○ /
+├ ○ /_not-found
+├ ƒ /admin
+├ ƒ /admin/connexion
+├ ƒ /admin/deconnexion
+├ ƒ /admin/mfa
+├ ƒ /admin/mfa/enrolement
+└ ƒ /api/health
+Verification passed: lint, typecheck, migrations, tests, build
+```
+
+## Serveur Next réel
+
+`next start` sur `127.0.0.1:3456`, PostgreSQL 17, compte fictif `admin@example.invalid`.
+
+- `GET /api/health` → 200 `{"status":"ok","scope":"application"}`
+- `GET /admin/connexion` → 200, cookie `admin_csrf` HttpOnly, SameSite=Strict, jeton identique au formulaire, pas de balise script
+- `GET /admin` sans session → 302 vers `/admin/connexion`
+- POST avec mauvais mot de passe et `Origin` du site → 303 `?erreur=identifiants`, puis l'alerte « Adresse e-mail ou mot de passe incorrect. »
+- POST avec le bon mot de passe → 303 `/admin/mfa/enrolement`, cookie `admin_session` HttpOnly, SameSite=Strict, Max-Age=28800
+- `GET /admin/mfa/enrolement` avec cette session → 200, clé TOTP en texte, saisie manuelle
+- POST avec `Origin: https://evil.example` → 303 `?erreur=csrf`, aucune session utile
+
+## Navigateur
+
+Chrome a d'abord refusé toute connexion : avec `Referrer-Policy: no-referrer`, le POST part avec `Origin: null` et sans Referer, donc le contrôle d'origine répondait `erreur=csrf`. Corrigé : politique `same-origin`, et acceptation de `Sec-Fetch-Site: same-origin` quand l'origine est opaque. Rejeu Chrome headless après rebuild : `Origin: http://127.0.0.1:3456`, alerte « Adresse e-mail ou mot de passe incorrect. » Le focus clavier est visible. À 390 px, le formulaire tient sans défilement horizontal. `/admin` sans session revient à la connexion.
+
+## Docker
+
+`docker` n'est pas installé (`command not found`). L'image n'a pas été construite et `/api/health` n'a pas été appelé via Caddy. Le Compose, le Dockerfile (`npm ci`, utilisateur `node`) et le script d'initialisation des rôles sont dans le dépôt, non exécutés.
+
+## GitHub Actions
+
+Non exécutées. Les runs précédents échouent avant le job pour facturation du compte. Le workflow appelle la même commande que la vérification locale.

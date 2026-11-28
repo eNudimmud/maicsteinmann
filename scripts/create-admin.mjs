@@ -7,4 +7,4 @@ for await(const chunk of process.stdin){password+=chunk;if(password.length>1024)
 password=password.replace(/\r?\n$/,'');
 const hash=await hashPassword(password);
 const client=new pg.Client();await client.connect();
-try{await client.query('INSERT INTO admin_accounts(email,password_hash) VALUES($1,$2)',[email,hash]);console.log('Administrator created');}finally{await client.end();}
+try{await client.query('INSERT INTO admin_accounts(email,password_hash) VALUES($1,$2)',[email,hash]);console.log('Administrator created. The first sign-in enrolls TOTP.');}finally{await client.end();}

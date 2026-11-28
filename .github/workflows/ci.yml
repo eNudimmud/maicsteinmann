@@ -14,9 +14,10 @@ jobs:
           POSTGRES_DB: cabinet
         ports:
           - 5432:5432
-        options: --health-cmd "pg_isready -U cabinet" --health-interval 5s --health-timeout 5s --health-retries 10
+        options: --health-cmd "pg_isready -U cabinet -d cabinet" --health-interval 5s --health-timeout 5s --health-retries 10
     env:
       PGHOST: localhost
+      PGPORT: "5432"
       PGUSER: cabinet
       PGPASSWORD: ci-only
       PGDATABASE: cabinet
@@ -26,9 +27,6 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - run: npm install --no-audit --no-fund
-      - run: node scripts/migrate.mjs
-      - run: node scripts/migrate.mjs
-      - run: npm run typecheck
-      - run: npm test
-      - run: npm run build
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - run: node scripts/verify.mjs

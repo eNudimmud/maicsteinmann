@@ -1,0 +1,18 @@
+# Journal
+
+## Non publié
+
+### Lot A
+- Lockfile npm versionné. CI et image utilisent `npm ci`.
+- Next.js 16.4.6 et sharp 0.35.6. `npm audit` ne signale plus de faille critique ou haute.
+- `npm run verify` reproduit la CI en local, avec PostgreSQL 17 embarqué si besoin.
+
+### Lot B
+- Compose : web, worker squelette, PostgreSQL 17.7, migration, Caddy, Mailpit.
+- Rôles de bootstrap, de migration et d'application. Secrets uniquement par l'environnement.
+- L'image n'a pas été construite dans cet environnement : Docker est absent.
+
+### Lot C
+- Connexion, cookies, CSRF, rate limit, TOTP, codes de récupération, déconnexion, révocation des sessions, journal d'audit.
+- Pages `/admin/connexion` et `/admin`.
+- Tests d'intégration sur PostgreSQL.

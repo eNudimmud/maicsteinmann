@@ -1,14 +1,18 @@
 # Architecture
-Monolithe modulaire Next.js + worker pg-boss, PostgreSQL, Caddy, volumes persistants. Docker Compose sur VPS client. SMTP configurable, sans API propriétaire. Pas de stockage de dossiers médicaux.
-## Modules
-Public, booking, availability, admin, auth, content, media, notifications, SEO, audit.
+
+Monolithe Next.js, worker séparé encore réduit à un contrôle de santé, PostgreSQL, Caddy. Docker Compose est décrit pour un VPS du client. SMTP sera configurable ; Mailpit sert uniquement au développement. Pas de dossier médical.
+
+## Modules présents
+Santé (`/api/health`), authentification administrateur, migrations SQL, worker squelette. Public, réservation, contenu, notifications et SEO ne sont pas implémentés.
+
 ## Données
-Service (durée, prix CHF en centimes, buffers), schedule (horaires locaux), exception, appointment (UTC, état, intervalle occupé), contact minimal, token hash, outbox, article, media, admin, audit.
+Le schéma de réservation (services, ressources, horaires, rendez-vous avec exclusion GiST, jetons, outbox) est migré mais aucune écriture applicative ne l'utilise encore. L'authentification ajoute le secret TOTP, les codes de récupération, l'état de session et le journal d'audit.
+
 ## Invariants
-Exclusion GiST sur ressource et tstzrange [) des rendez-vous actifs, buffers inclus. Création et déplacement atomiques. Vérifier horaires et exceptions côté serveur; sérialiser changements d'horaires et réservations pour une même ressource. Idempotence et tests concurrents. Gérer DST Europe/Zurich.
+Exclusion GiST sur les rendez-vous non annulés, buffers inclus dans `occupied`. Sessions et jetons stockés par condensat. Le rôle applicatif n'est pas propriétaire du schéma.
+
 ## Sécurité
-Sessions sécurisées, MFA admin, rate limiting, validation serveur, jetons aléatoires à usage limité, chiffrement TLS, sauvegardes chiffrées hors serveur, journal sans données sensibles. Définir rétention et procédure d'incident avec client.
-## Migration
-Inventaire Wix et Cal.com autorisé; conserver URLs ou redirections 301. Import minimal des rendez-vous futurs après validation. Préproduction sans indexation. Préserver MX/TXT DNS, rollback documenté.
-## Décisions ouvertes
-Durées/tarifs, politique annulation, hébergeur, SMTP, droits sur photos et code, rétention. Aucun choix irréversible avant validation.
+Voir `docs/SECURITY.md`. Décisions : SQL brut, authentification locale, pas Drizzle, pas Auth.js. Détail dans `docs/DECISIONS.md`.
+
+## Décisions encore ouvertes
+Durées et tarifs, politique d'annulation, hébergeur, SMTP de production, droits sur les photos et le code, rétention, textes juridiques. Aucun choix de production dans cette branche.
