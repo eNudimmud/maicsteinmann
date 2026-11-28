@@ -10,7 +10,7 @@ export const metadata = {
 export default function SeancePage() {
   return (
     <main id="contenu">
-      <section className="hero" aria-labelledby="seance-titre">
+      <section className="hero hero-seance" aria-labelledby="seance-titre">
         <Photo
           className="hero-media hero-wide"
           src="/media/seance-dos.webp"
@@ -30,7 +30,11 @@ export default function SeancePage() {
         <div className="hero-scrim" aria-hidden="true" />
         <div className="hero-copy">
           <p className="eyebrow">La séance</p>
-          <h1 id="seance-titre">Une heure, habillé, au sol.</h1>
+          <h1 id="seance-titre">
+            Une heure,
+            <br />
+            habillé, au sol.
+          </h1>
           <p>60 minutes. 120 francs. Un t-shirt et un pantalon souple suffisent.</p>
           <p>
             <Link className="btn-light" href="/reserver">

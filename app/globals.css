@@ -235,6 +235,10 @@ body.nav-open .dock { display: none; }
   font-size: clamp(4.4rem, 12vw, 9.2rem);
   font-weight: 300;
 }
+.hero-seance h1 {
+  max-width: 20ch;
+  font-size: clamp(3.6rem, 7.2vw, 7.2rem);
+}
 .hero-copy p { max-width: 28rem; font-size: 1.25rem; }
 .eyebrow {
   margin: 0 0 0.8rem;
