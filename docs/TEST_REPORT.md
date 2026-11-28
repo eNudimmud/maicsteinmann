@@ -117,7 +117,7 @@ Docker est toujours absent (`command not found`). L'image n'a pas été construi
 
 Les photos ont été lues avec Chrome headless sur https://www.maicsteinmann.ch/ (l'accueil, `/reservation`, `/blog-1`, `/questions-fréquentes` et le billet du 13 janvier 2025). Un `curl` simple tombe sur la page Wix « Checking Your Request ». Les originaux `static.wixstatic.com/media/…` et les fichiers du dépôt sont listés dans `docs/PHOTOS.md`. Dix photographies du cabinet et des séances sont publiées, plus le logo conservé mais non affiché.
 
-Les cases beiges venaient d’images en position absolue sur un fond sable : tant qu’elles n’étaient pas peintes, on voyait le fond. Elles sont maintenant dans le flux, sans fond de remplacement.
+Les cases beiges venaient d’images en position absolue sur un fond sable. Le bandeau qui coupait le titre sur la capture pleine page était l’en-tête `position: fixed` recopié au milieu du collage. Au scroll 0, l’en-tête est transparent, en haut, texte ivoire. Les textes ne sont plus masqués en attendant un observateur d’intersection.
 
 Lighthouse 12.8.2, Chrome headless, serveur de production, profil mobile :
 

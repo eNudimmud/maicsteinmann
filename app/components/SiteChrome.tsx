@@ -78,14 +78,28 @@ export function SiteHeader() {
             {open ? "Fermer" : "Menu"}
           </button>
           <nav id="menu-principal" aria-label="Principal">
-            {NAV.map((item) => (
-              <Link key={item.href} href={item.href} onClick={() => setOpen(false)}>
-                {item.label}
+            <div className="menu-links">
+              {NAV.map((item) => (
+                <Link key={item.href} href={item.href} onClick={() => setOpen(false)}>
+                  {item.label}
+                </Link>
+              ))}
+              <a href="#contact" onClick={() => setOpen(false)}>
+                Contact
+              </a>
+              <Link className="btn" href="/reserver" onClick={() => setOpen(false)}>
+                Prendre rendez-vous
               </Link>
-            ))}
-            <Link className="btn" href="/reserver" onClick={() => setOpen(false)}>
-              Prendre rendez-vous
-            </Link>
+            </div>
+            <div className="menu-meta">
+              <p>En Condémine 17, 1315 La Sarraz</p>
+              <p>
+                <a href="tel:+41788538678">078 853 86 78</a>
+              </p>
+              <p>
+                <a href="mailto:maicsito@gmail.com">maicsito@gmail.com</a>
+              </p>
+            </div>
           </nav>
         </div>
       </header>
@@ -100,7 +114,7 @@ export function SiteHeader() {
 
 export function SiteFooter() {
   return (
-    <footer className="site-footer">
+    <footer className="site-footer" id="contact">
       <div className="wrap footer-grid">
         <div>
           <p className="brand">Maïc Steinmann</p>
