@@ -181,7 +181,9 @@ test("admin authentication on PostgreSQL", { skip }, async (t) => {
       const adminHtml = await admin.text();
       assert.equal(admin.status, 200);
       assert.match(adminHtml, /<h1>Administration<\/h1>/);
-      assert.match(adminHtml, /Aucune fonction de gestion n'est disponible pour le moment/);
+      assert.match(adminHtml, /href="\/admin\/prestations"/);
+      assert.match(adminHtml, /href="\/admin\/horaires"/);
+      assert.match(adminHtml, /href="\/admin\/rendez-vous"/);
       assert.match(adminHtml, /admin@example\.invalid/);
       assert.match(adminHtml, /<button type="submit">Se déconnecter<\/button>/);
       assert.doesNotMatch(adminHtml, /<script/i);

@@ -16,3 +16,8 @@
 - Connexion, cookies, CSRF, rate limit, TOTP, codes de récupération, déconnexion, révocation des sessions, journal d'audit.
 - Pages `/admin/connexion` et `/admin`.
 - Tests d'intégration sur PostgreSQL.
+
+### Réservation
+- Créneaux calculés en Europe/Zurich, création transactionnelle, idempotence, annulation, déplacement, liste d'attente, export ICS.
+- Prestation préremplie : séance de Shiatsu, 60 min, CHF 120, La Sarraz, marquée à confirmer. Téléphone obligatoire, e-mail facultatif, pas de motif.
+- Confirmation à l'écran et ligne d'outbox. Le worker n'envoie rien.

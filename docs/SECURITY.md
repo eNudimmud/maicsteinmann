@@ -9,6 +9,7 @@
 - TOTP RFC 6238 et dix codes de récupération à usage unique. Le secret TOTP et les codes encore non accusés sont chiffrés (AES-256-GCM).
 - Journal `admin_audit_log` : action, métadonnées filtrées (`reason`, `method`), condensat d'adresse IP. Pas de mot de passe, de code ou de jeton.
 - Page de connexion sans script, en français, avec labels et alerte. L'espace `/admin` refuse toute session non active.
+- Réservation : pas de motif de consultation. Téléphone obligatoire, e-mail facultatif. Cinq tentatives publiques par quart d'heure et par adresse IP, sur la même table de limitation.
 - Rôles PostgreSQL séparés. Le rôle applicatif ne modifie pas les mots de passe ni le journal, et n'écrit pas les migrations.
 - `npm audit` : aucune vulnérabilité signalée avec Next.js 16.4.6 et sharp 0.35.6.
 - En-têtes : `nosniff`, Referrer-Policy, CSP `default-src 'none'` sur les pages d'administration, `X-Frame-Options` via Caddy.

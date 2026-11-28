@@ -21,6 +21,8 @@ docker compose up --build
 
 Services : `db` (Postgres 17.7, non publié sur l'hôte), `migrate` (une passe, puis arrêt), `web`, `worker` (santé seulement, aucun courriel), `caddy` (http://127.0.0.1:8080), `mailpit` (http://127.0.0.1:8025 et SMTP 1025).
 
+La réservation locale est sur http://127.0.0.1:3000/reserver une fois les horaires saisis dans l'administration. Aucun horaire n'est prérempli.
+
 Créer un administrateur avec le rôle de migration, le mot de passe lu sur l'entrée standard :
 
 ```bash

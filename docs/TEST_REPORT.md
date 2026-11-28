@@ -78,3 +78,35 @@ Chrome a d'abord refusé toute connexion : avec `Referrer-Policy: no-referrer`, 
 ## GitHub Actions
 
 Non exécutées. Les runs précédents échouent avant le job pour facturation du compte. Le workflow appelle la même commande que la vérification locale.
+
+## Lot réservation — `node scripts/verify.mjs`
+
+Même commande, code 0, après la migration `004_booking_flow.sql`.
+
+```
+Applied 004_booking_flow.sql
+Migrations unchanged
+# tests 36
+# pass 36
+# fail 0
+# skipped 0
+▲ Next.js 16.4.6 (Turbopack)
+✓ Compiled successfully
+Verification passed: lint, typecheck, migrations, tests, build
+```
+
+Nouvelles routes : `/reserver`, `/reserver/[serviceId]`, `/rendez-vous/[token]`, `/rendez-vous/[token]/agenda`, `/admin/prestations`, `/admin/horaires`, `/admin/rendez-vous`.
+
+Preuves métier dans `tests/booking.integration.test.mjs` et `tests/dst.test.mjs` :
+
+- 8 réservations simultanées sur le même créneau : 1 succès, 1 rendez-vous confirmé.
+- 29 mars 2026 : 09:00 Zurich = 07:00 UTC ; 02:30 n'existe pas et n'est pas proposé. Les créneaux 01:00–04:00 ne gardent que 01:00, 03:00 et 03:30.
+- 25 octobre 2026 : 09:00 Zurich = 08:00 UTC ; 02:30 est ambigu et n'est pas proposé. Un créneau qui se terminerait à 02:00 est aussi écarté.
+- Rejeu du même `idempotency_key` renvoie le même jeton et le premier nom.
+- L'outbox reçoit `confirmation`, `cancellation` et `waitlist_available` avec `sent_at` null.
+- Téléphone absent refusé. E-mail vide accepté. Aucune colonne motif.
+- La page publique affiche « Séance de Shiatsu », « à confirmer par le client », « En Condémine 17, 1315 La Sarraz », et pas le mot motif. `/admin/rendez-vous` sans session renvoie vers la connexion.
+
+Chrome headless, `next start` sur `127.0.0.1:3456` : choix de la séance, date du 3 décembre 2026, créneau 09:00, nom et téléphone, confirmation à l'écran (« Aucun e-mail n'est envoyé »), puis annulation. À 390 px, `scrollWidth` égale `clientWidth` (390).
+
+Docker est toujours absent (`command not found`). L'image n'a pas été construite et Caddy n'a pas servi `/api/health`.
