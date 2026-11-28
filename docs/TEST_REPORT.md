@@ -117,16 +117,18 @@ Docker est toujours absent (`command not found`). L'image n'a pas été construi
 
 Les photos ont été lues avec Chrome headless sur https://www.maicsteinmann.ch/ (l'accueil, `/reservation`, `/blog-1`, `/questions-fréquentes` et le billet du 13 janvier 2025). Un `curl` simple tombe sur la page Wix « Checking Your Request ». Les originaux `static.wixstatic.com/media/…` et les fichiers du dépôt sont listés dans `docs/PHOTOS.md`. Dix photographies du cabinet et des séances sont publiées, plus le logo conservé mais non affiché.
 
-Lighthouse 12.8.2, Chrome headless, serveur de production `node .next/standalone/server.js` sur `http://127.0.0.1:3456`, profil mobile :
+Les cases beiges venaient d’images en position absolue sur un fond sable : tant qu’elles n’étaient pas peintes, on voyait le fond. Elles sont maintenant dans le flux, sans fond de remplacement.
 
-| Page | Performance | Accessibilité | Bonnes pratiques | SEO |
-| --- | --- | --- | --- | --- |
-| `/` | 96 | 100 | 100 | 63 |
-| `/seance` | 96 | 100 | 100 | 63 |
-| `/a-propos` | 97 | 100 | 100 | 63 |
-| `/reserver` | 100 | 100 | 100 | 50 |
+Lighthouse 12.8.2, Chrome headless, serveur de production, profil mobile :
 
-Le SEO reste limité par `noindex`. `/reserver` n'a pas de meta description. Ce n'est pas l'objectif de cette reprise.
+| Page | Performance | Accessibilité |
+| --- | --- | --- |
+| `/` | 100 | 100 |
+| `/seance` | 97 | 100 |
+| `/a-propos` | 98 | 100 |
+| `/reserver` | 100 | 100 |
+
+Le contraste passe. Le SEO reste limité par `noindex`.
 
 Captures pleine page, après chargement des images :
 
@@ -138,5 +140,6 @@ Captures pleine page, après chargement des images :
 - `/opt/cursor/artifacts/maquette-propos-390.png`
 - `/opt/cursor/artifacts/maquette-reserver-1440.png`
 - `/opt/cursor/artifacts/maquette-reserver-390.png`
+- `/opt/cursor/artifacts/maquette-menu-390.png` (menu mobile ouvert)
 
-`scrollWidth` égale la largeur de la fenêtre (1440 et 390) sur ces pages. Une première lecture des captures a montré un hero de séance cadré sur la plante, une photo de réservation bloquée par la politique de sécurité (`img-src 'none'`), et des polices dont le chemin ne correspondait pas aux fichiers. Ces trois points ont été corrigés avant les captures finales.
+Chaque photo des captures a un `naturalWidth` supérieur à 0. Le menu mobile ouvert est dans `maquette-menu-390.png`.

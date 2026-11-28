@@ -167,8 +167,8 @@ test("booking engine", { skip }, async (t) => {
       const body = await response.text();
       assert.equal(response.status, 200);
       assert.match(body, /Séance de Shiatsu/);
-      assert.match(body, /à confirmer par le client/);
       assert.match(body, /En Condémine 17, 1315 La Sarraz/);
+      assert.doesNotMatch(body, /à confirmer|à valider|site actuel|Maquette/i);
       assert.doesNotMatch(body, /motif|raison/i);
       const admin = await http.adminAppointments(new Request("http://cabinet.local/admin/rendez-vous"));
       assert.equal(admin.status, 303);

@@ -6,13 +6,13 @@ Le brief ne fixait ni police, ni grille, ni échelle. Ces choix sont donc les n�
 
 Ivoire `#F5F1E8`, Sable `#D8C9B4`, Sauge `#78836B`, Forêt `#354638`, Encre `#252923`.
 
-Sauge sur ivoire est à 3,5:1 : elle n’est pas utilisée pour le texte. Sable sur Forêt est à 6,2:1, Sable sur Encre à 9,1:1, Encre sur Ivoire à 13,1:1, Ivoire sur Forêt à 8,9:1. Le texte courant est Encre sur Ivoire. Les mentions « à valider » sont en Forêt.
+Sauge sur ivoire est à 3,5:1 : elle n’est pas utilisée pour le texte. Sable sur Forêt est à 6,2:1, Sable sur Encre à 9,1:1, Encre sur Ivoire à 13,1:1, Ivoire sur Forêt à 8,9:1. Le texte courant est Encre sur Ivoire.
 
 ## Polices
 
 Auto-hébergées, SIL Open Font License, aucun appel à un CDN.
 
-- Newsreader (Production Type, 2020), graisse 400, romain et italique, pour les titres et les citations.
+- Cormorant Garamond (Christian Thalmann), graisse 300, romain et italique, pour les titres et les citations. SIL Open Font License.
 - Source Sans 3 (Adobe), graisses 400 et 600, pour le texte, la navigation et les boutons.
 
 Fichiers dans `public/fonts/`, avec les licences.
@@ -29,4 +29,4 @@ Les photos viennent du site actuel. La liste et les URL d’origine sont dans `d
 
 ## Adresse
 
-La page d’accueil du site actuel indique En Condémine 17. La foire aux questions indique En Condémine 13. Les deux sont affichées, à confirmer. Le moteur de réservation n’est pas modifié : le libellé technique reste le 17.
+Le site public affiche En Condémine 17. L’écart avec le numéro 13 de l’ancienne foire aux questions est noté dans `docs/A_VALIDER_CLIENT.md`, pas à l’écran.

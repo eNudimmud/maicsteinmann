@@ -7,7 +7,7 @@ export const metadata: Metadata = { title: "Maïc Steinmann | Cabinet", robots: 
 export default function Layout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="fr-CH">
-      <body>
+      <body className="has-chrome">
         <a className="skip" href="#contenu">Aller au contenu</a>
         <SiteHeader />
         {children}
