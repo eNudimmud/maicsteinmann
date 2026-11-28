@@ -21,3 +21,7 @@
 - Créneaux calculés en Europe/Zurich, création transactionnelle, idempotence, annulation, déplacement, liste d'attente, export ICS.
 - Prestation préremplie : séance de Shiatsu, 60 min, CHF 120, La Sarraz, marquée à confirmer. Téléphone obligatoire, e-mail facultatif, pas de motif.
 - Confirmation à l'écran et ligne d'outbox. Le worker n'envoie rien.
+
+### Maquette
+- Tokens de la palette figée, Newsreader et Source Sans 3 auto-hébergées, grille et composants de base.
+- Accueil, page séance, et réservation restylée. Emplacements photo vides. Pas de pages géographiques.

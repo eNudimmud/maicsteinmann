@@ -110,3 +110,29 @@ Preuves métier dans `tests/booking.integration.test.mjs` et `tests/dst.test.mjs
 Chrome headless, `next start` sur `127.0.0.1:3456` : choix de la séance, date du 3 décembre 2026, créneau 09:00, nom et téléphone, confirmation à l'écran (« Aucun e-mail n'est envoyé »), puis annulation. À 390 px, `scrollWidth` égale `clientWidth` (390).
 
 Docker est toujours absent (`command not found`). L'image n'a pas été construite et Caddy n'a pas servi `/api/health`.
+
+## Maquette
+
+`node scripts/verify.mjs` après le design system : code 0, **36 tests, 0 échec**, lint sans avertissement, build Next.js 16.4.6.
+
+Lighthouse local (Lighthouse 12, Chrome headless, page d'accueil `http://127.0.0.1:3456/`) :
+
+| Critère | Score |
+| --- | --- |
+| Performance | 98 |
+| Accessibilité | 100 |
+| Bonnes pratiques | 96 |
+| SEO | 50 |
+
+Le SEO est bas parce que la page est en `noindex` (préproduction) et n'a pas de meta description. Ce n'est pas un objectif de cette maquette.
+
+Captures, pleine page :
+
+- `/opt/cursor/artifacts/maquette-home-1440.png`
+- `/opt/cursor/artifacts/maquette-home-390.png`
+- `/opt/cursor/artifacts/maquette-seance-1440.png`
+- `/opt/cursor/artifacts/maquette-seance-390.png`
+- `/opt/cursor/artifacts/maquette-reserver-1440.png`
+- `/opt/cursor/artifacts/maquette-reserver-390.png`
+
+À 1440 px et à 390 px, `scrollWidth` égale la largeur de la fenêtre sur les trois pages.
