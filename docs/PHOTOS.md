@@ -2,7 +2,7 @@
 
 Récupérées le 28 novembre 2026 depuis https://www.maicsteinmann.ch/ avec Chrome headless (Playwright). Les originaux sont les fichiers `static.wixstatic.com/media/…` sans recadrage Wix. Ils appartiennent au client et servent à son propre site.
 
-Les fichiers du dépôt sont des dérivés : WebP (qualité 78, grand côté 2000 px) et AVIF (SVT-AV1, CRF 32). Le logo jaune n’a pas d’AVIF : le fond transparent ne passe pas en YUV 4:2:0.
+Les fichiers du dépôt sont des dérivés WebP et AVIF aux largeurs 640, 1080, 1600, 2400 et 2880 (1760 au plus pour le textile). Les JPEG upscalés (4000 px, futon 3378×6000, textile 1760×4032) ne sont pas versionnés. Le logo jaune n’a pas d’AVIF.
 
 | Fichier | Sujet | Original |
 | --- | --- | --- |
