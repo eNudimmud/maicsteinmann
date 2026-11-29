@@ -11,6 +11,15 @@ COPY . .
 ENV NEXT_TELEMETRY_DISABLED=1
 RUN npm run build
 
+FROM postgres:17.7 AS ops
+COPY --from=node:22-bookworm-slim /usr/local/bin/node /usr/local/bin/node
+WORKDIR /app
+COPY scripts ./scripts
+COPY lib ./lib
+COPY package.json ./package.json
+ENTRYPOINT []
+CMD ["node", "scripts/backup.mjs"]
+
 FROM node:22-bookworm-slim AS run
 WORKDIR /app
 ENV NODE_ENV=production

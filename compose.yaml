@@ -105,6 +105,23 @@ services:
       timeout: 5s
       retries: 10
       start_period: 10s
+  backup:
+    build:
+      context: .
+      target: ops
+    profiles: ["ops"]
+    environment:
+      PGHOST: db
+      PGUSER: ${MIGRATION_DB_USER:?required}
+      PGPASSWORD: ${MIGRATION_DB_PASSWORD:?required}
+      PGDATABASE: ${POSTGRES_DB:?required}
+      BACKUP_KEY: ${BACKUP_KEY:?required}
+      BACKUP_DIR: /backups
+    volumes:
+      - ${BACKUP_DIR:-./backups}:/backups
+    depends_on:
+      db:
+        condition: service_healthy
   mailpit:
     image: axllent/mailpit:v1.34
     restart: unless-stopped
