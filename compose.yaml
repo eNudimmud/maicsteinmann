@@ -102,7 +102,7 @@ services:
       web:
         condition: service_healthy
     healthcheck:
-      test: ["CMD", "wget", "-qO-", "http://127.0.0.1/api/health"]
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:2020/healthz"]
       interval: 10s
       timeout: 5s
       retries: 10

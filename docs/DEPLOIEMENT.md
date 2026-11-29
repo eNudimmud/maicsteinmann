@@ -27,7 +27,7 @@ Depuis le dépôt, sans toucher au domaine :
 docker compose -f compose.yaml -f compose.production.yaml up -d --build
 ```
 
-Caddy obtient le certificat HTTPS pour `SITE_HOST` et transmet l’adresse réelle dans `X-Real-Ip`. Mailpit n’est pas dans le profil de production. Le service `migrate` applique les SQL puis s’arrête. Le worker envoie l’outbox vers le SMTP configuré.
+Caddy obtient le certificat HTTPS pour `SITE_HOST` et transmet l’adresse réelle dans `X-Real-Ip`. Son contrôle de santé interroge `http://127.0.0.1:2020/healthz` dans le conteneur : ce port n’est pas publié, il ne suit pas la redirection HTTPS, et le nom du certificat n’entre pas en jeu. Mailpit n’est pas dans le profil de production. Le service `migrate` applique les SQL puis s’arrête. Le worker envoie l’outbox vers le SMTP configuré.
 
 Aucun horaire hebdomadaire n’est prérempli. Après la première installation, les saisir dans l’administration (`/admin/horaires`), sinon la page de réservation ne propose aucun créneau.
 

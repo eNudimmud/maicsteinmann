@@ -46,6 +46,10 @@ test("compose defines the dev stack, least-privilege roles and healthchecks", ()
   assert.match(compose, /MIGRATION_DB_USER/);
   assert.match(compose, /APP_DB_USER/);
   assert.match(compose, /healthcheck:/);
+  assert.match(compose, /127\.0\.0\.1:2020\/healthz/);
+  assert.doesNotMatch(compose, /"http:\/\/127\.0\.0\.1\/api\/health"/);
+  assert.doesNotMatch(compose, /2020:2020/);
+  assert.match(readFileSync("Caddyfile", "utf8"), /http:\/\/127\.0\.0\.1:2020/);
   assert.match(compose, /mailpit/);
   const example = readFileSync(".env.example", "utf8");
   for (const key of ["POSTGRES_PASSWORD=", "MIGRATION_DB_PASSWORD=", "APP_DB_PASSWORD=", "AUTH_SECRET=", "SITE_ORIGIN=", "COOKIE_SECURE="]) {

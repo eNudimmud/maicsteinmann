@@ -17,7 +17,7 @@ Les cases cochées de cette branche correspondent à des commandes réellement e
 - [x] Protection des données — pas de traceur, purge selon `retention_days` (vide par défaut), page de confidentialité alignée.
 - [x] Contenu — pages, FAQ, journal et réglages du cabinet en SQL, édition admin (navigation, cartes, aperçu, toast), audit, CSRF, repli sur les textes actuels.
 - [x] Sauvegardes — `pg_dump` chiffré, rotation 7 jours / 4 semaines / 6 mois, restauration essayée dans une base vide.
-- [x] Préprod — `docs/DEPLOIEMENT.md` décrit Compose, Caddy, HTTPS, le service `backup`, la bascule DNS et le retour arrière. La stack a été prouvée sur une autre machine ; elle n’a pas été relancée ici.
+- [x] Préprod — `docs/DEPLOIEMENT.md` décrit Compose, Caddy, HTTPS, le service `backup`, la bascule DNS et le retour arrière. La santé de Caddy passe par un HTTP interne. La stack a été prouvée sur une autre machine ; elle n’a pas été relancée ici.
 - [ ] SEO, redirections Wix, LPD, sauvegardes et restauration testée.
 - [ ] Préproduction, recette, migration DNS uniquement après validation explicite.
 

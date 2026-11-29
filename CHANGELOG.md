@@ -28,6 +28,7 @@
 - Interface d'administration : navigation latérale, une carte par section, labels au-dessus des champs, aperçu et lien vers le site, enregistrement collant, toast. Connexion dans la même palette.
 - Finition admin : zone utile élargie, aperçu à droite sur les pages et le journal, champs unifiés, annulation en deux temps, barre mobile de 64 px, réservations groupées par jour.
 - Compose : santé web sur toutes les interfaces, modules du worker, `DELETE` sur les codes de récupération, redirections 301 encodées, service `backup` (profil `ops`), SMTP et `SITE_INDEXABLE` lus depuis `.env`, robots et sitemap au runtime, volume Mailpit.
+- Santé de Caddy sur `127.0.0.1:2020`, en HTTP interne, pour ne plus échouer sur le certificat HTTPS.
 
 ### Maquette
 - Tokens de la palette figée, Newsreader (romain et italique) et Source Sans 3 auto-hébergées.
