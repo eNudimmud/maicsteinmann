@@ -12,7 +12,7 @@ export async function grantAppPrivileges(client, role) {
     `GRANT SELECT, INSERT, UPDATE, DELETE ON TABLE services, resources, weekly_hours, schedule_exceptions, appointments, appointment_tokens, notification_outbox, waitlist_entries, content_pages, faq_entries, journal_posts TO ${role}`,
     `GRANT SELECT, UPDATE ON TABLE booking_settings TO ${role}`,
     `GRANT SELECT, INSERT, UPDATE, DELETE ON TABLE admin_sessions, admin_login_limits TO ${role}`,
-    `GRANT SELECT, INSERT, UPDATE ON TABLE admin_recovery_codes TO ${role}`,
+    `GRANT SELECT, INSERT, UPDATE, DELETE ON TABLE admin_recovery_codes TO ${role}`,
     `GRANT SELECT, INSERT ON TABLE admin_audit_log TO ${role}`,
     `GRANT SELECT ON TABLE admin_accounts TO ${role}`,
     `GRANT UPDATE (totp_secret, totp_enabled, totp_confirmed_at, totp_last_step, recovery_pending) ON TABLE admin_accounts TO ${role}`,
