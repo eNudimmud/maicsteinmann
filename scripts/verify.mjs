@@ -1,8 +1,48 @@
 import { spawn, spawnSync } from "node:child_process";
+import { readdirSync, readFileSync } from "node:fs";
 import { mkdtemp, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import pg from "pg";
+
+function bootTicks(pid) {
+  try {
+    const stat = readFileSync(`/proc/${pid}/stat`, "utf8");
+    return Number(stat.slice(stat.lastIndexOf(")") + 2).split(" ")[19]);
+  } catch {
+    return 0;
+  }
+}
+
+const ownStart = bootTicks("self");
+
+function stopLingeringNext() {
+  let entries = [];
+  try {
+    entries = readdirSync("/proc");
+  } catch {
+    return;
+  }
+  for (const name of entries) {
+    if (!/^\d+$/.test(name)) continue;
+    const pid = Number(name);
+    if (pid === process.pid) continue;
+    let command = "";
+    try {
+      command = readFileSync(`/proc/${pid}/cmdline`, "utf8").replaceAll("\0", " ");
+    } catch {
+      continue;
+    }
+    if (!command.includes("next")) continue;
+    if (!/next dev|next-server|next start/.test(command)) continue;
+    if (bootTicks(pid) < ownStart) continue;
+    try {
+      process.kill(pid, "SIGTERM");
+    } catch {
+      // Already gone.
+    }
+  }
+}
 
 function run(command, args, env) {
   return new Promise((resolve, reject) => {
@@ -95,6 +135,7 @@ try {
   console.error(error instanceof Error ? error.message : "Verification failed");
   process.exitCode = 1;
 } finally {
+  stopLingeringNext();
   if (embedded) {
     try {
       await embedded.database.stop();
