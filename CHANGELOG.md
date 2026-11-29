@@ -27,6 +27,7 @@
 - Admin de contenu (pages, FAQ, journal, réglages) et sauvegarde chiffrée avec restauration essayée.
 - Interface d'administration : navigation latérale, une carte par section, labels au-dessus des champs, aperçu et lien vers le site, enregistrement collant, toast. Connexion dans la même palette.
 - Finition admin : zone utile élargie, aperçu à droite sur les pages et le journal, champs unifiés, annulation en deux temps, barre mobile de 64 px, réservations groupées par jour.
+- Compose : santé web sur toutes les interfaces, modules du worker, `DELETE` sur les codes de récupération, redirections 301 encodées, service `backup` (profil `ops`), SMTP et `SITE_INDEXABLE` lus depuis `.env`, robots et sitemap au runtime, volume Mailpit.
 
 ### Maquette
 - Tokens de la palette figée, Newsreader (romain et italique) et Source Sans 3 auto-hébergées.

@@ -14,10 +14,10 @@ Créer un `.env` à partir de `.env.example`, hors du dépôt :
 - `AUTH_SECRET` d’au moins 32 caractères ;
 - `SITE_ORIGIN=https://maicsteinmann.ch` et `SITE_HOST=maicsteinmann.ch` ;
 - `COOKIE_SECURE=1` et `TRUST_PROXY=1` ;
-- `SMTP_HOST`, `SMTP_PORT`, `SMTP_FROM`, et `SMTP_USER` / `SMTP_PASSWORD` si le relais l’exige ;
+- `SMTP_HOST`, `SMTP_PORT`, `SMTP_SECURE`, `SMTP_FROM`, et `SMTP_USER` / `SMTP_PASSWORD` si le relais l’exige. Compose les transmet au worker depuis `.env` (en développement, `mailpit` et `1025` par défaut) ;
 - `PRACTITIONER_EMAIL` seulement après confirmation du cabinet ;
-- `BACKUP_KEY` d’au moins 16 caractères ;
-- `SITE_INDEXABLE=0` tant que la recette n’est pas acceptée, puis `1`.
+- `BACKUP_KEY` d’au moins 16 caractères, et `BACKUP_DIR` si les copies ne doivent pas aller dans `./backups` ;
+- `SITE_INDEXABLE=0` tant que la recette n’est pas acceptée, puis `1`. Compose le passe au service web. `robots.txt` et le sitemap le lisent au moment de la requête, pas au moment de l’image.
 
 ## 3. Démarrage
 
@@ -29,17 +29,21 @@ docker compose -f compose.yaml -f compose.production.yaml up -d --build
 
 Caddy obtient le certificat HTTPS pour `SITE_HOST` et transmet l’adresse réelle dans `X-Real-Ip`. Mailpit n’est pas dans le profil de production. Le service `migrate` applique les SQL puis s’arrête. Le worker envoie l’outbox vers le SMTP configuré.
 
+Aucun horaire hebdomadaire n’est prérempli. Après la première installation, les saisir dans l’administration (`/admin/horaires`), sinon la page de réservation ne propose aucun créneau.
+
 Vérifier `https://maicsteinmann.ch/api/health` seulement après la bascule. Avant cela, contrôler l’hôte par son adresse IP ou un nom de recette, avec `SITE_INDEXABLE=0`.
 
 ## 4. Sauvegardes
 
-Une fois par jour, sur l’hôte :
+Une fois par jour, avec les variables `BACKUP_KEY`, `MIGRATION_DB_*` et `POSTGRES_DB` du `.env` :
 
 ```bash
-BACKUP_DIR=/var/backups/cabinet BACKUP_KEY=… PGDATABASE=cabinet PGHOST=127.0.0.1 PGUSER=… PGPASSWORD=… node scripts/backup.mjs
+docker compose --profile ops run --rm backup
 ```
 
-PostgreSQL du Compose n’écoute pas sur l’hôte. Le plus simple est d’exécuter la commande dans un conteneur du même réseau, ou d’ouvrir un `docker compose exec` vers `db` pour `pg_dump`, puis de chiffrer le fichier comme le script. Conserver les copies hors de la machine (7 jours, 4 semaines, 6 mois). La restauration est décrite dans `docs/SAUVEGARDES.md` et a été essayée sur une base vide de test, pas sur un serveur réel.
+Le service `backup` (profil `ops`, image `postgres` avec Node) lance `scripts/backup.mjs` sur le réseau de `db`. Les fichiers `cabinet-*.dump.gpg` arrivent dans `BACKUP_DIR` (par défaut `./backups`, monté sur `/backups`). Conserver les copies hors de la machine (7 jours, 4 semaines, 6 mois). La restauration est décrite dans `docs/SAUVEGARDES.md`.
+
+En développement, Mailpit conserve les messages dans le volume `mailpit_data`. Ce volume est inutile en production, où Mailpit ne démarre pas. On peut le retirer du Compose de développement si les messages capturés n’ont pas à survivre à un redémarrage.
 
 ## 5. Bascule DNS
 
