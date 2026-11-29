@@ -1,9 +1,25 @@
-{$SITE_HOST:localhost} {
- encode zstd gzip
- reverse_proxy web:3000
- header {
-  X-Content-Type-Options nosniff
-  Referrer-Policy strict-origin-when-cross-origin
-  X-Frame-Options DENY
- }
+{$SITE_HOST::80} {
+	encode zstd gzip
+	reverse_proxy web:3000 {
+		header_up X-Real-Ip {remote_host}
+	}
+	header {
+		X-Content-Type-Options nosniff
+		Referrer-Policy same-origin
+		X-Frame-Options DENY
+		-Server
+	}
+}
+
+# Santé interne. Le site public redirige le HTTP vers HTTPS ; un contrôle sur
+# 127.0.0.1 échoue alors sur le certificat de SITE_HOST. Ce bloc reste en HTTP,
+# lié à la boucle locale, et n'est pas publié par Compose.
+http://127.0.0.1:2020 {
+	handle /healthz {
+		rewrite * /api/health
+		reverse_proxy web:3000
+	}
+	handle {
+		respond 404
+	}
 }

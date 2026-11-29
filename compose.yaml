@@ -1,30 +1,149 @@
 services:
   db:
-    image: postgres:17
+    image: postgres:17.7
     restart: unless-stopped
     environment:
       POSTGRES_DB: ${POSTGRES_DB:?required}
       POSTGRES_USER: ${POSTGRES_USER:?required}
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?required}
+      MIGRATION_DB_USER: ${MIGRATION_DB_USER:?required}
+      MIGRATION_DB_PASSWORD: ${MIGRATION_DB_PASSWORD:?required}
+      APP_DB_USER: ${APP_DB_USER:?required}
+      APP_DB_PASSWORD: ${APP_DB_PASSWORD:?required}
     volumes:
       - db_data:/var/lib/postgresql/data
+      - ./db/init:/docker-entrypoint-initdb.d:ro
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U $$POSTGRES_USER -d $$POSTGRES_DB"]
       interval: 5s
       timeout: 5s
-      retries: 10
+      retries: 12
+      start_period: 10s
+  migrate:
+    build: .
+    environment:
+      PGHOST: db
+      PGUSER: ${MIGRATION_DB_USER:?required}
+      PGPASSWORD: ${MIGRATION_DB_PASSWORD:?required}
+      PGDATABASE: ${POSTGRES_DB:?required}
+      APP_DB_USER: ${APP_DB_USER:?required}
+      NODE_ENV: production
+    command: ["node", "scripts/migrate.mjs"]
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: "no"
   web:
     build: .
     restart: unless-stopped
     environment:
       PGHOST: db
-      PGDATABASE: ${POSTGRES_DB}
-      PGUSER: ${POSTGRES_USER}
-      PGPASSWORD: ${POSTGRES_PASSWORD}
+      PGUSER: ${APP_DB_USER:?required}
+      PGPASSWORD: ${APP_DB_PASSWORD:?required}
+      PGDATABASE: ${POSTGRES_DB:?required}
+      AUTH_SECRET: ${AUTH_SECRET:?required}
+      SITE_ORIGIN: ${SITE_ORIGIN:?required}
+      COOKIE_SECURE: ${COOKIE_SECURE:-0}
+      TRUST_PROXY: "1"
+      SITE_INDEXABLE: ${SITE_INDEXABLE:-0}
+      NODE_ENV: production
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+    ports:
+      - "127.0.0.1:3000:3000"
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3000/api/health').then((response)=>process.exit(response.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 20s
+  worker:
+    build: .
+    restart: unless-stopped
+    environment:
+      PGHOST: db
+      PGUSER: ${APP_DB_USER:?required}
+      PGPASSWORD: ${APP_DB_PASSWORD:?required}
+      PGDATABASE: ${POSTGRES_DB:?required}
+      WORKER_PORT: "3001"
+      AUTH_SECRET: ${AUTH_SECRET:?required}
+      SITE_ORIGIN: ${SITE_ORIGIN:?required}
+      SMTP_HOST: ${SMTP_HOST:-mailpit}
+      SMTP_PORT: ${SMTP_PORT:-1025}
+      SMTP_SECURE: ${SMTP_SECURE:-0}
+      SMTP_USER: ${SMTP_USER:-}
+      SMTP_PASSWORD: ${SMTP_PASSWORD:-}
+      SMTP_FROM: ${SMTP_FROM:-cabinet@localhost}
+      PRACTITIONER_EMAIL: ${PRACTITIONER_EMAIL:-}
+      NODE_ENV: production
+    command: ["node", "scripts/worker.mjs"]
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3001/health').then((response)=>process.exit(response.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 10s
+  caddy:
+    image: caddy:2.11.9-alpine
+    restart: unless-stopped
+    environment:
+      SITE_HOST: ${SITE_HOST:-:80}
+    ports:
+      - "127.0.0.1:8080:80"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    depends_on:
+      web:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:2020/healthz"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 10s
+  backup:
+    build:
+      context: .
+      target: ops
+    profiles: ["ops"]
+    environment:
+      PGHOST: db
+      PGUSER: ${MIGRATION_DB_USER:?required}
+      PGPASSWORD: ${MIGRATION_DB_PASSWORD:?required}
+      PGDATABASE: ${POSTGRES_DB:?required}
+      BACKUP_KEY: ${BACKUP_KEY:?required}
+      BACKUP_DIR: /backups
+    volumes:
+      - ${BACKUP_DIR:-./backups}:/backups
     depends_on:
       db:
         condition: service_healthy
+  mailpit:
+    image: axllent/mailpit:v1.34
+    restart: unless-stopped
     ports:
-      - "127.0.0.1:3000:3000"
+      - "127.0.0.1:8025:8025"
+      - "127.0.0.1:1025:1025"
+    environment:
+      MP_SMTP_AUTH_ACCEPT_ANY: "1"
+      MP_SMTP_AUTH_ALLOW_INSECURE: "1"
+      MP_DATABASE: /data/mailpit.db
+    volumes:
+      - mailpit_data:/data
+    healthcheck:
+      test: ["CMD", "/mailpit", "readyz"]
+      interval: 15s
+      timeout: 5s
+      retries: 10
+      start_period: 10s
 volumes:
   db_data:
+  caddy_data:
+  caddy_config:
+  mailpit_data:
