@@ -12,7 +12,13 @@ const NAV = [
   { href: "/contact", label: "Contact" },
 ];
 
-export function SiteHeader() {
+function withBase(base: string, path: string) {
+  const root = base.replace(/\/$/, "");
+  if (path === "/") return root ? `${root}/` : "/";
+  return `${root}${path}`;
+}
+
+export function SiteHeader({ base = "" }: { base?: string }) {
   const pathname = usePathname();
   const overlay = pathname === "/" || pathname === "/seance";
   const [open, setOpen] = useState(false);
@@ -68,26 +74,29 @@ export function SiteHeader() {
     <>
       <header className={`site-header${overlay ? " is-overlay" : ""}${solid ? " is-solid" : ""}${open ? " is-open" : ""}`} data-header>
         <div className="wrap header-row">
-          <Link className="brand" href="/">
+          <Link className="brand" href={withBase(base, "/")}>
             Maïc Steinmann
           </Link>
-          <button
-            type="button"
-            className="menu-btn"
-            aria-expanded={open}
+          <input
+            id="nav-menu"
+            className="nav-toggle"
+            type="checkbox"
+            checked={open}
             aria-controls="menu-principal"
-            onClick={() => setOpen((value) => !value)}
-          >
-            {open ? "Fermer" : "Menu"}
-          </button>
+            onChange={(event) => setOpen(event.target.checked)}
+          />
+          <label className="menu-btn" htmlFor="nav-menu">
+            <span className="when-closed">Menu</span>
+            <span className="when-open">Fermer</span>
+          </label>
           <nav id="menu-principal" aria-label="Principal">
             <div className="menu-links">
               {NAV.map((item) => (
-                <Link key={item.href} href={item.href} onClick={() => setOpen(false)}>
+                <Link key={item.href} href={withBase(base, item.href)} onClick={() => setOpen(false)}>
                   {item.label}
                 </Link>
               ))}
-              <Link className="btn" href="/reserver" onClick={() => setOpen(false)}>
+              <Link className="btn" href={withBase(base, "/reserver")} onClick={() => setOpen(false)}>
                 Prendre rendez-vous
               </Link>
             </div>
@@ -104,7 +113,7 @@ export function SiteHeader() {
         </div>
       </header>
       {showDock ? (
-        <Link className="dock" href="/reserver">
+        <Link className="dock" href={withBase(base, "/reserver")}>
           Réserver
         </Link>
       ) : null}
@@ -115,9 +124,11 @@ export function SiteHeader() {
 export function SiteFooter({
   address = "En Condémine 17, 1315 La Sarraz",
   phone = "078 853 86 78",
+  base = "",
 }: {
   address?: string;
   phone?: string;
+  base?: string;
 }) {
   const digits = phone.replace(/\D/g, "");
   const tel = digits.startsWith("41") ? `+${digits}` : digits.startsWith("0") ? `+41${digits.slice(1)}` : `+${digits}`;
@@ -125,7 +136,11 @@ export function SiteFooter({
     <footer className="site-footer" id="contact">
       <div className="wrap footer-grid">
         <div>
-          <p className="brand">Maïc Steinmann</p>
+          <p>
+            <Link className="brand" href={withBase(base, "/")}>
+              Maïc Steinmann
+            </Link>
+          </p>
           <p>Shiatsu · La Sarraz</p>
         </div>
         <div>
@@ -139,22 +154,22 @@ export function SiteFooter({
         </div>
         <div>
           <p>
-            <Link href="/seance">La séance</Link>
+            <Link href={withBase(base, "/seance")}>La séance</Link>
           </p>
           <p>
-            <Link href="/questions">Questions</Link>
+            <Link href={withBase(base, "/questions")}>Questions</Link>
           </p>
           <p>
-            <Link href="/blog">Journal</Link>
+            <Link href={withBase(base, "/blog")}>Journal</Link>
           </p>
           <p>
-            <Link href="/contact">Contact</Link>
+            <Link href={withBase(base, "/contact")}>Contact</Link>
           </p>
           <p>
-            <Link href="/mentions-legales">Mentions légales</Link>
+            <Link href={withBase(base, "/mentions-legales")}>Mentions légales</Link>
           </p>
           <p>
-            <Link href="/confidentialite">Confidentialité</Link>
+            <Link href={withBase(base, "/confidentialite")}>Confidentialité</Link>
           </p>
           <p className="fine">Annulation ou déplacement : au moins 24 h à l’avance.</p>
         </div>

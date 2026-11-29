@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { headers } from "next/headers";
 import "./globals.css";
 import { SiteFooter, SiteHeader } from "./components/SiteChrome";
 import { businessJsonLd } from "../lib/public-site.mjs";
@@ -11,7 +12,7 @@ const indexable = process.env.SITE_INDEXABLE === "1";
 export const metadata: Metadata = {
   metadataBase: new URL(origin),
   title: { default: "Maïc Steinmann — Shiatsu à La Sarraz", template: "%s" },
-  description: "Cabinet de Shiatsu de Maïc Steinmann à La Sarraz. Séance d’une heure, habillé, sur futon.",
+  description: "Cabinet de Shiatsu, Maïc Steinmann, à La Sarraz.",
   robots: indexable ? { index: true, follow: true } : {index:false,follow:false},
   openGraph: {
     type: "website",
@@ -24,6 +25,10 @@ export const metadata: Metadata = {
 export const dynamic = "force-dynamic";
 
 export default async function Layout({ children }: Readonly<{ children: React.ReactNode }>) {
+  const headerList = await headers();
+  const configured = (process.env.BASE_PATH || "").replace(/\/$/, "");
+  const forwarded = (headerList.get("x-forwarded-prefix") || "").replace(/\/$/, "");
+  const base = configured ? "" : forwarded;
   const site = await loadSite(getPool());
   const jsonLd = JSON.stringify(businessJsonLd(origin)).replace(/</g, "\\u003c");
   return (
@@ -31,9 +36,9 @@ export default async function Layout({ children }: Readonly<{ children: React.Re
       <body className="has-chrome">
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd }} />
         <a className="skip" href="#contenu">Aller au contenu</a>
-        <SiteHeader />
+        <SiteHeader base={base} />
         {children}
-        <SiteFooter address={site.cabinet.address} phone={site.cabinet.phone} />
+        <SiteFooter base={base} address={site.cabinet.address} phone={site.cabinet.phone} />
       </body>
     </html>
   );

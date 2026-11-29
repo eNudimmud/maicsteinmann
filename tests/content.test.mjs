@@ -32,7 +32,7 @@ test("content admin rejects a foreign form and records a change", { skip }, asyn
     assert.equal(forbidden.status, 303);
     assert.equal(new URL(forbidden.headers.get("location"), "http://127.0.0.1:8080").searchParams.get("erreur"), "1");
     const before = await loadSite(pool);
-    assert.equal(before.pages.home.title, "Retrouver l’équilibre.");
+    assert.equal(before.pages.home.title, "Retrouvez votre plein potentiel grâce à la médecine traditionnelle chinoise");
 
     const saved = await http.handle(post({
       csrf,
@@ -95,7 +95,7 @@ test("content admin rejects a foreign form and records a change", { skip }, asyn
     assert.equal(updated.cabinet.practitioner_email, "cabinet@example.invalid");
     assert.equal(updated.cabinet.price_cents, 12000);
   } finally {
-    await pool.query("UPDATE content_pages SET title = 'Retrouver l’équilibre.' WHERE slug = 'home'");
+    await pool.query("UPDATE content_pages SET title = 'Retrouvez votre plein potentiel grâce à la médecine traditionnelle chinoise', eyebrow = 'Cabinet de Shiatsu, Maïc Steinmann', lede = 'à La Sarraz' WHERE slug = 'home'");
     await pool.query("DELETE FROM faq_entries WHERE question = 'Une question nouvelle'");
     await pool.query("DELETE FROM journal_posts WHERE slug = 'brouillon-interne'");
     await pool.query("UPDATE booking_settings SET phone = '078 853 86 78', practitioner_email = '', cancellation_notice = 'Pour annuler ou déplacer, prévenez-moi au moins 24 heures ouvrables à l’avance.', retention_days = NULL");

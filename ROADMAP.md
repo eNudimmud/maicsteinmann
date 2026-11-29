@@ -7,7 +7,7 @@ Les cases cochées de cette branche correspondent à des commandes réellement e
 - [ ] Lot B — Compose écrit : web, worker squelette, PostgreSQL 17.7, Caddy, Mailpit, healthchecks, rôles de migration et d'application, `.env.example`. L'image et la réponse de `/api/health` via Caddy ne sont pas prouvées : Docker n'est pas installé dans l'environnement d'exécution.
 - [x] Lot C — connexion administrateur, cookies, CSRF, rate limit, TOTP, codes de récupération, déconnexion, révocation, journal d'audit.
 - [x] Lot réservation — prestations, horaires, exceptions, créneaux Europe/Zurich, création, annulation, déplacement, idempotence, jeton haché, liste d'attente, ICS. Concurrence : 8 demandes, 1 gagnante. Changements d'heure de mars et d'octobre 2026. Parcours public et admin minimal.
-- [x] Maquette — accueil, séance, à propos, questions, contact, mentions, confidentialité, journal, `/reserver`.
+- [x] Maquette — accueil, séance, à propos, questions, contact, mentions, confidentialité, journal, `/reserver`. Le hero reprend la phrase du site actuel.
 
 ## Lots suivants
 - [ ] Reste du site public, après validation de la maquette.

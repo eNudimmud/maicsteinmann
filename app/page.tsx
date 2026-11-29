@@ -8,7 +8,7 @@ import { loadSite } from "../lib/content.mjs";
 
 export const metadata = pageMeta({
   title: "Maïc Steinmann — Shiatsu à La Sarraz",
-  description: "Cabinet de Shiatsu de Maïc Steinmann à La Sarraz. Séance d’une heure, habillé, sur futon.",
+  description: "Cabinet de Shiatsu, Maïc Steinmann, à La Sarraz.",
   path: "/",
 });
 
@@ -41,7 +41,7 @@ export default async function HomePage() {
         <div className="hero-copy">
           <p className="eyebrow">{home.eyebrow}</p>
           <h1 id="accueil-titre">{home.title}</h1>
-          <p>{home.lede}</p>
+          {home.lede ? <p>{home.lede}</p> : null}
           <p>
             <Link className="btn-light" href="/reserver">
               Prendre rendez-vous

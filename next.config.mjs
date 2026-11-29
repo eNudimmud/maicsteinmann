@@ -1,7 +1,10 @@
 import { legacyRedirects } from "./lib/redirects.mjs";
 
+const basePath = process.env.BASE_PATH || "";
+
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  ...(basePath ? { basePath } : {}),
   output: "standalone",
   poweredByHeader: false,
   reactStrictMode: true,
