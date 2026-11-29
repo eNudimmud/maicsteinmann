@@ -136,11 +136,11 @@ h1, h2, h3 {
   border-bottom-color: var(--sable);
   color: var(--encre);
 }
-.site-header.is-overlay:not(.is-solid):not(.is-open) {
+.site-header.is-overlay:not(.is-solid):not(.is-open):not(:has(.nav-toggle:checked)) {
   color: var(--ivoire);
   background: linear-gradient(to bottom, rgba(37, 41, 35, 0.55), rgba(37, 41, 35, 0.12));
 }
-.site-header.is-overlay:not(.is-solid):not(.is-open) .btn {
+.site-header.is-overlay:not(.is-solid):not(.is-open):not(:has(.nav-toggle:checked)) .btn {
   background: transparent;
   color: var(--ivoire);
   border-color: rgba(245, 241, 232, 0.8);
@@ -159,12 +159,20 @@ h1, h2, h3 {
   letter-spacing: -0.02em;
   text-decoration: none;
   position: relative;
-  z-index: 42;
+  z-index: 70;
+}
+.nav-toggle {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
 }
 .menu-btn {
   display: none;
   position: relative;
-  z-index: 42;
+  z-index: 70;
   min-height: 44px;
   min-width: 44px;
   padding: 0 0.2rem;
@@ -174,6 +182,8 @@ h1, h2, h3 {
   font: inherit;
   cursor: pointer;
 }
+.menu-btn .when-open { display: none; }
+.nav-toggle:focus-visible + .menu-btn { outline: 2px solid var(--encre); outline-offset: 3px; }
 nav[aria-label="Principal"] { display: flex; align-items: center; gap: 1.35rem; }
 .menu-links { display: contents; }
 .menu-meta { display: none; }
@@ -239,11 +249,12 @@ body.nav-open .dock { display: none; }
   margin: 0 auto;
   padding-bottom: clamp(3.5rem, 10vh, 7rem);
 }
-.hero h1 {
-  max-width: 8ch;
+.hero:not(.hero-seance) h1 {
+  max-width: 18ch;
   color: var(--ivoire);
-  font-size: clamp(4.4rem, 12vw, 9.2rem);
+  font-size: clamp(2.7rem, 5.6vw, 5.4rem);
   font-weight: 300;
+  line-height: 1.02;
 }
 .hero-seance h1 {
   max-width: 20ch;
@@ -426,10 +437,16 @@ body.has-chrome:has(.hero) .hero { margin-top: 0; }
     transform: translateY(-102%);
     visibility: hidden;
   }
-  .site-header.is-open { background: var(--ivoire); color: var(--encre); border-bottom-color: transparent; z-index: 50; }
-  .site-header.is-open nav[aria-label="Principal"] { transform: none; visibility: visible; background: var(--ivoire); }
-  .site-header.is-overlay:not(.is-solid):not(.is-open) { background: transparent; }
-  body.nav-open { overflow: hidden; }
+  .site-header.is-open,
+  .site-header:has(.nav-toggle:checked) { background: var(--ivoire); color: var(--encre); border-bottom-color: transparent; z-index: 50; }
+  .site-header.is-open nav[aria-label="Principal"],
+  .site-header:has(.nav-toggle:checked) nav[aria-label="Principal"] { transform: none; visibility: visible; background: var(--ivoire); }
+  .site-header:has(.nav-toggle:checked) .menu-btn .when-closed { display: none; }
+  .site-header:has(.nav-toggle:checked) .menu-btn .when-open { display: inline; }
+  .site-header.is-overlay:not(.is-solid):not(.is-open):not(:has(.nav-toggle:checked)) { background: transparent; }
+  body.nav-open,
+  body:has(.nav-toggle:checked) { overflow: hidden; }
+  body:has(.nav-toggle:checked) .dock { display: none; }
   nav[aria-label="Principal"] .menu-links a:not(.btn) {
     font-family: var(--font-display);
     font-size: clamp(2.7rem, 11vw, 3.5rem);
@@ -721,7 +738,7 @@ body.admin :focus-visible, body.admin-auth :focus-visible {
 </head>
 <body class="is-public">
 <a class="skip" href="#contenu">Aller au contenu</a>
-<header class="site-header is-solid" data-header><div class="wrap header-row"><a class="brand" href="/maicsteinmann/">Maïc Steinmann</a><button type="button" class="menu-btn" aria-expanded="false" aria-controls="menu-principal">Menu</button><nav id="menu-principal" aria-label="Principal"><div class="menu-links"><a href="/maicsteinmann/seance/">La séance</a><a href="/maicsteinmann/questions/">Questions</a><a href="/maicsteinmann/blog/">Journal</a><a href="/maicsteinmann/a-propos/">À propos</a><a href="/maicsteinmann/contact/">Contact</a><a class="btn" href="/maicsteinmann/reserver/">Prendre rendez-vous</a></div><div class="menu-meta"><p>En Condémine 17, 1315 La Sarraz</p><p><a href="tel:+41788538678">078 853 86 78</a></p><p><a href="mailto:maicsito@gmail.com">maicsito@gmail.com</a></p></div></nav></div></header>
+<header class="site-header is-solid" data-header><div class="wrap header-row"><a class="brand" href="/maicsteinmann/">Maïc Steinmann</a><input id="nav-menu" class="nav-toggle" type="checkbox" aria-controls="menu-principal"><label class="menu-btn" for="nav-menu"><span class="when-closed">Menu</span><span class="when-open">Fermer</span></label><nav id="menu-principal" aria-label="Principal"><div class="menu-links"><a href="/maicsteinmann/seance/">La séance</a><a href="/maicsteinmann/questions/">Questions</a><a href="/maicsteinmann/blog/">Journal</a><a href="/maicsteinmann/a-propos/">À propos</a><a href="/maicsteinmann/contact/">Contact</a><a class="btn" href="/maicsteinmann/reserver/">Prendre rendez-vous</a></div><div class="menu-meta"><p>En Condémine 17, 1315 La Sarraz</p><p><a href="tel:+41788538678">078 853 86 78</a></p><p><a href="mailto:maicsito@gmail.com">maicsito@gmail.com</a></p></div></nav></div></header>
 <main id="contenu">
 <div class="wrap section"><p class="kicker">Réservation</p><h1>Séance de Shiatsu</h1>
 
@@ -736,7 +753,7 @@ body.admin :focus-visible, body.admin-auth :focus-visible {
 
 <h2>Liste d'attente</h2>
 <form method="post" action="/maicsteinmann/reserver/00000000-0000-4000-8000-000000000002/">
-<input type="hidden" name="csrf" value="wMBxisqsTW9u0uiwInHKcPpr8ap9FZOcpllgHljyuQ8">
+<input type="hidden" name="csrf" value="3bmehrsGGfYwvigqZP1mWtqSZaRojUrX5517CtZ7KJ4">
 <input type="hidden" name="action" value="waitlist">
 <label for="wait-name">Nom</label>
 <input id="wait-name" name="name" autocomplete="name" required>
@@ -748,7 +765,7 @@ body.admin :focus-visible, body.admin-auth :focus-visible {
 </form></div>
 
 </main>
-<footer class="site-footer" id="contact"><div class="wrap footer-grid"><div><p class="brand">Maïc Steinmann</p><p>Shiatsu · La Sarraz</p></div><div><p>En Condémine 17, 1315 La Sarraz</p><p><a href="tel:+41788538678">078 853 86 78</a></p><p><a href="mailto:maicsito@gmail.com">maicsito@gmail.com</a></p></div><div><p><a href="/maicsteinmann/seance/">La séance</a></p><p><a href="/maicsteinmann/questions/">Questions</a></p><p><a href="/maicsteinmann/blog/">Journal</a></p><p><a href="/maicsteinmann/contact/">Contact</a></p><p><a href="/maicsteinmann/mentions-legales/">Mentions légales</a></p><p><a href="/maicsteinmann/confidentialite/">Confidentialité</a></p><p class="fine">Annulation ou déplacement : au moins 24 h à l’avance.</p></div></div></footer>
+<footer class="site-footer" id="contact"><div class="wrap footer-grid"><div><p><a class="brand" href="/maicsteinmann/">Maïc Steinmann</a></p><p>Shiatsu · La Sarraz</p></div><div><p>En Condémine 17, 1315 La Sarraz</p><p><a href="tel:+41788538678">078 853 86 78</a></p><p><a href="mailto:maicsito@gmail.com">maicsito@gmail.com</a></p></div><div><p><a href="/maicsteinmann/seance/">La séance</a></p><p><a href="/maicsteinmann/questions/">Questions</a></p><p><a href="/maicsteinmann/blog/">Journal</a></p><p><a href="/maicsteinmann/contact/">Contact</a></p><p><a href="/maicsteinmann/mentions-legales/">Mentions légales</a></p><p><a href="/maicsteinmann/confidentialite/">Confidentialité</a></p><p class="fine">Annulation ou déplacement : au moins 24 h à l’avance.</p></div></div></footer>
 
 </body>
 </html>
