@@ -18,12 +18,13 @@ ENV NEXT_TELEMETRY_DISABLED=1
 COPY --from=build --chown=node:node /app/.next/standalone ./
 COPY --from=build --chown=node:node /app/.next/static ./.next/static
 COPY --from=build --chown=node:node /app/public ./public
-COPY --from=deps --chown=node:node /app/node_modules /deps/node_modules
+COPY --from=deps --chown=node:node /app/node_modules /node_modules
 COPY --from=build --chown=node:node /app/scripts ./scripts
 COPY --from=build --chown=node:node /app/db ./db
 COPY --from=build --chown=node:node /app/lib ./lib
 COPY --from=build --chown=node:node /app/package.json ./package.json
-ENV NODE_PATH=/deps/node_modules
+ENV HOSTNAME=0.0.0.0
+ENV PORT=3000
 USER node
 EXPOSE 3000
 CMD ["node", "server.js"]
