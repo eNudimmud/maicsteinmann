@@ -31,6 +31,7 @@
 - Santé de Caddy sur `127.0.0.1:2020`, en HTTP interne, pour ne plus échouer sur le certificat HTTPS.
 - Accueil : titre du site actuel, sans le chapô du futon. Menu mobile sans JavaScript. Liens d’accueil compatibles avec `BASE_PATH`.
 - Accueil mobile : la barre « Réserver » n’apparaît qu’après le hero. Le surtitre tient sur une ligne, le bas du hero est plus lisible.
+- CI : le runner installe le client PostgreSQL 17 avant les tests, pour que la restauration trouve `pg_dump`.
 
 ### Maquette
 - Tokens de la palette figée, Newsreader (romain et italique) et Source Sans 3 auto-hébergées.

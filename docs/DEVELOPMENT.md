@@ -33,4 +33,4 @@ La première connexion enrôle le TOTP. Aucun message réel n'est envoyé : le w
 
 ## CI
 
-`.github/workflows/ci.yml` appelle `npm ci` puis `node scripts/verify.mjs` avec le service PostgreSQL 17. Ce workflow n'a pas pu être observé vert : le compte GitHub refuse de démarrer les jobs pour cause de facturation.
+`.github/workflows/ci.yml` installe le client PostgreSQL 17 (dépôt PGDG) et GnuPG, puis appelle `npm ci` et `node scripts/verify.mjs` avec le service PostgreSQL 17. Le conteneur de service n’expose pas `pg_dump` sur le runner : sans le client 17 à `/usr/lib/postgresql/17/bin/pg_dump`, le test de restauration s’arrête tout de suite.
