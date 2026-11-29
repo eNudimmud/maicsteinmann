@@ -68,7 +68,7 @@ export function SiteHeader({ base = "" }: { base?: string }) {
     return () => window.removeEventListener("keydown", onKey);
   }, []);
 
-  const showDock = !pathname.startsWith("/reserver");
+  const showDock = pathname !== "/" && !pathname.startsWith("/reserver");
 
   return (
     <>

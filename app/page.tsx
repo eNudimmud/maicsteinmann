@@ -49,6 +49,9 @@ export default async function HomePage() {
           </p>
         </div>
       </section>
+      <Link className="dock dock-follow" href="/reserver">
+        Réserver
+      </Link>
 
       <section className="chapter overlap" aria-labelledby="portrait-titre">
         <div className="wrap split trio">

@@ -30,6 +30,7 @@
 - Compose : santé web sur toutes les interfaces, modules du worker, `DELETE` sur les codes de récupération, redirections 301 encodées, service `backup` (profil `ops`), SMTP et `SITE_INDEXABLE` lus depuis `.env`, robots et sitemap au runtime, volume Mailpit.
 - Santé de Caddy sur `127.0.0.1:2020`, en HTTP interne, pour ne plus échouer sur le certificat HTTPS.
 - Accueil : titre du site actuel, sans le chapô du futon. Menu mobile sans JavaScript. Liens d’accueil compatibles avec `BASE_PATH`.
+- Accueil mobile : la barre « Réserver » n’apparaît qu’après le hero. Le surtitre tient sur une ligne, le bas du hero est plus lisible.
 
 ### Maquette
 - Tokens de la palette figée, Newsreader (romain et italique) et Source Sans 3 auto-hébergées.

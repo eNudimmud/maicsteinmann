@@ -230,7 +230,7 @@ body.nav-open .dock { display: none; }
   inset: 0;
   background:
     linear-gradient(to bottom, rgba(37, 41, 35, 0.5), rgba(37, 41, 35, 0) 22%),
-    linear-gradient(to top, rgba(37, 41, 35, 0.86) 0%, rgba(37, 41, 35, 0.4) 36%, rgba(37, 41, 35, 0.08) 68%);
+    linear-gradient(to top, rgba(37, 41, 35, 0.94) 0%, rgba(37, 41, 35, 0.78) 22%, rgba(37, 41, 35, 0.34) 48%, rgba(37, 41, 35, 0) 68%);
 }
 .hero-copy {
   position: relative;
@@ -401,6 +401,20 @@ body.has-chrome:has(.hero) .hero { margin-top: 0; }
   body.has-chrome { padding-bottom: 5.2rem; }
   .menu-btn { display: inline-flex; align-items: center; }
   .dock { display: inline-flex; }
+  .dock-follow {
+    position: sticky;
+    top: calc(100svh - 4.2rem);
+    bottom: auto;
+    left: auto;
+    right: auto;
+    width: calc(100% - var(--gutter) * 2);
+    margin: 0 var(--gutter) -3.4rem;
+  }
+  .hero .eyebrow {
+    font-size: 0.64rem;
+    letter-spacing: 0.055em;
+    white-space: nowrap;
+  }
   .menu-links { display: flex; flex-direction: column; align-items: flex-start; gap: 0.15rem; width: 100%; }
   .menu-meta { display: grid; gap: 0.15rem; color: var(--foret); font-size: 1.02rem; }
   .menu-meta p { margin: 0; }
