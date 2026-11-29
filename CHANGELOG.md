@@ -25,6 +25,7 @@
 - Purge des rendez-vous passés lorsque `retention_days` est fixé.
 - Dates des courriels, de l’agenda et des pages de gestion en toutes lettres, heure de Zurich.
 - Admin de contenu (pages, FAQ, journal, réglages) et sauvegarde chiffrée avec restauration essayée.
+- Interface d'administration : navigation latérale, une carte par section, labels au-dessus des champs, aperçu et lien vers le site, enregistrement collant, toast. Connexion dans la même palette.
 
 ### Maquette
 - Tokens de la palette figée, Newsreader (romain et italique) et Source Sans 3 auto-hébergées.

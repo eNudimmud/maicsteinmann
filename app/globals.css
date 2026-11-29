@@ -336,6 +336,7 @@ details[open] .faq-panel { grid-template-rows: 1fr; }
 .card a { font-family: var(--font-display); font-size: clamp(2rem, 4vw, 3rem); font-weight: 300; text-decoration: none; }
 .card a:hover { text-decoration: underline; }
 label { display: block; margin-top: 1rem; font-weight: 600; }
+textarea { font: inherit; }
 label:has(input[type="radio"]), label:has(input[type="checkbox"]) { font-weight: 400; }
 input, select, button { font: inherit; }
 input, select {
@@ -442,4 +443,164 @@ body.has-chrome:has(.hero) .hero { margin-top: 0; }
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
   .shot img { transform: none !important; }
+}
+
+body.admin, body.admin-auth {
+  font-family: var(--font-text);
+  background: var(--ivoire);
+}
+body.admin h1, body.admin h2, body.admin-auth h1 {
+  font-family: var(--font-display);
+  font-weight: 300;
+}
+.admin-shell { display: grid; grid-template-columns: 15.5rem minmax(0, 1fr); min-height: 100vh; }
+.admin-nav {
+  position: sticky;
+  top: 0;
+  align-self: start;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  padding: 1.3rem 0.85rem 1rem;
+  border-right: 1px solid var(--sable);
+  background: #fbf8f2;
+}
+.admin-brand {
+  font-family: var(--font-display);
+  font-size: 1.45rem;
+  font-weight: 300;
+  text-decoration: none;
+  padding: 0.2rem 0.7rem 0.8rem;
+}
+.admin-menu {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+}
+.admin-menu-btn { display: none; }
+.admin-nav nav { display: flex; flex-direction: column; gap: 0.15rem; }
+.admin-nav nav a {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 0.8rem;
+  border-radius: 0.7rem;
+  text-decoration: none;
+  font-size: 1rem;
+}
+.admin-nav nav a:hover { background: color-mix(in srgb, var(--sable) 45%, white); }
+.admin-nav nav a[aria-current="page"] { background: var(--foret); color: var(--ivoire); }
+.admin-nav nav a[aria-current="page"]:hover { background: var(--encre); }
+.admin-nav form { margin-top: auto; }
+.admin-nav button[type="submit"] { width: 100%; background: transparent; color: var(--foret); border: 1px solid var(--sable); }
+.admin-main { padding: 2rem 2.2rem 5rem; max-width: 46rem; }
+.admin-kicker { margin: 0 0 0.3rem; color: var(--foret); letter-spacing: 0.14em; text-transform: uppercase; font-size: 0.78rem; }
+.admin-main > h1 { font-size: clamp(2.6rem, 4vw, 3.4rem); margin: 0 0 0.4rem; }
+.admin-lead { margin: 0 0 1.4rem; max-width: 36rem; }
+.admin-card {
+  background: white;
+  border: 1px solid var(--sable);
+  border-radius: 1rem;
+  padding: 1.25rem 1.25rem 0;
+  margin: 0 0 1rem;
+}
+.admin-card header { display: flex; justify-content: space-between; gap: 1rem; align-items: baseline; margin-bottom: 0.4rem; }
+.admin-card h2 { font-size: 1.7rem; margin: 0; }
+.admin-card header a { font-size: 0.95rem; }
+.admin-preview {
+  margin: 0.2rem 0 1rem;
+  padding: 1rem 1.1rem;
+  border-radius: 0.8rem;
+  background: var(--ivoire);
+}
+.admin-preview p { margin: 0; }
+.admin-preview strong { font-family: var(--font-display); font-weight: 300; font-size: 2rem; letter-spacing: -0.03em; }
+body.admin .field { display: flex; flex-direction: column; gap: 0.35rem; margin: 0 0 0.95rem; }
+body.admin .field > label { margin: 0; font-family: var(--font-text); font-size: 0.82rem; font-weight: 600; letter-spacing: 0.03em; }
+body.admin input, body.admin select, body.admin textarea, body.admin-auth input {
+  width: 100%;
+  max-width: none;
+  margin-top: 0;
+  font-family: var(--font-text);
+  font-size: 1.05rem;
+  line-height: 1.45;
+}
+body.admin textarea {
+  min-height: 8.5rem;
+  padding: 0.8rem 0.9rem;
+  field-sizing: content;
+  resize: vertical;
+  border: 1px solid var(--foret);
+  background: white;
+  color: var(--encre);
+}
+body.admin .check { display: flex; align-items: center; gap: 0.55rem; min-height: 44px; font-weight: 400; }
+body.admin .check input { width: 1.15rem; min-height: 1.15rem; }
+.admin-save {
+  position: sticky;
+  bottom: 0;
+  display: flex;
+  justify-content: flex-end;
+  margin: 0.4rem -1.25rem 0;
+  padding: 0.75rem 1.25rem;
+  background: color-mix(in srgb, white 94%, var(--ivoire));
+  border-top: 1px solid var(--sable);
+  border-radius: 0 0 1rem 1rem;
+}
+.admin-save button[type="submit"] { margin-top: 0; min-width: 9rem; }
+.toast {
+  position: fixed;
+  z-index: 70;
+  left: 50%;
+  bottom: 1.2rem;
+  transform: translateX(-50%);
+  margin: 0;
+  padding: 0.75rem 1.15rem;
+  border-radius: 999px;
+  background: var(--foret);
+  color: var(--ivoire);
+  box-shadow: 0 10px 30px rgba(37, 41, 35, 0.18);
+}
+.admin-empty { padding: 1.4rem 0 1.6rem; color: var(--foret); }
+.auth-card {
+  width: min(28rem, calc(100% - 2rem));
+  margin: 12vh auto;
+  padding: 2rem 1.5rem 1.6rem;
+  background: white;
+  border: 1px solid var(--sable);
+  border-radius: 1rem;
+}
+.auth-card .brand { font-family: var(--font-display); font-size: 1.6rem; font-weight: 300; text-decoration: none; }
+.auth-card h1 { font-size: 2.4rem; margin: 0.8rem 0 1rem; }
+body.admin-auth input { width: 100%; }
+body.admin-auth .field { display: flex; flex-direction: column; gap: 0.35rem; margin: 0 0 0.95rem; }
+body.admin-auth .field > label { margin: 0; font-family: var(--font-text); font-size: 0.82rem; font-weight: 600; }
+@media (max-width: 63.99rem) {
+  .admin-shell { grid-template-columns: 1fr; }
+  .admin-nav { position: sticky; top: 0; z-index: 30; height: auto; border-right: 0; border-bottom: 1px solid var(--sable); }
+  .admin-menu-btn {
+    display: flex;
+    align-items: center;
+    min-height: 48px;
+    padding: 0 0.8rem;
+    border-radius: 0.7rem;
+    background: var(--foret);
+    color: var(--ivoire);
+    cursor: pointer;
+  }
+  .admin-nav nav { display: none; }
+  .admin-menu:checked ~ nav { display: flex; flex-direction: column; gap: 0.15rem; padding-top: 0.4rem; }
+  .admin-menu:focus-visible + .admin-menu-btn { outline: 2px solid var(--encre); outline-offset: 3px; }
+  .admin-main { padding: 1.2rem 1rem 5rem; }
+  .admin-card header { flex-direction: column; align-items: flex-start; }
+  .admin-save { position: static; }
+  .admin-save button[type="submit"] { width: 100%; }
+}
+body.admin :focus-visible, body.admin-auth :focus-visible {
+  outline: 2px solid var(--encre);
+  outline-offset: 3px;
 }
